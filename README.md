@@ -2,7 +2,7 @@
 
 **Visual Inspection and Explanation of Graph-based Earth-System Models.**
 
-![GNN-VIEW overview: Explore and Inspect the graph before training, Explain model predictions after training](docs/teaser.png)
+![GNN-VIEW overview: Explore and Inspect the graph before training, Explain model predictions after training](docs/overview.png)
 
 Code for the paper *GNN-VIEW: Visual Inspection and Explanation of Graph-based Earth-System
 Models*, presented at the NeurIPS 2026 Workshop on Advances in Representation Learning for
