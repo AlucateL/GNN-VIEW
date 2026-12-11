@@ -15,6 +15,8 @@ Remember: it does not provide verdicts about your model, but rather gives you in
 
 Live demo: <https://gnn-view.ivia.ch>
 
+Paper: <https://arxiv.org/abs/2610.35693>
+
 ## What it does
 
 | Mode | Purpose |
