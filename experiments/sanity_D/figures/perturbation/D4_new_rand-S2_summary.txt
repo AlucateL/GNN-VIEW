@@ -1,0 +1,62 @@
+D4_new paper summary: deletion test and faithfulness correlation, sets rand and S2.
+Written by sanity_d/sec_d4_new.py render_d4_new() (figure notebook); the same for both d4_log values. No pass or fail threshold is applied.
+config: experiments/sanity_D/config.yaml
+inputs:
+  experiments/sanity_D/perturbation/per_target_curves.csv (single-entry deletion: trained_ig, random_entries, all)
+  experiments/sanity_D/perturbation/per_target_fields.csv (field deletion and single-field removal)
+  experiments/sanity_D/perturbation/summary_fields.txt (run summary of the field computation)
+  experiments/sanity_D/attributions/<target>/trained.npy, input.npy (field shares by perturbation.field_shares, identity entry excluded; not rankings.npz)
+  experiments/sanity_D/scan/random_targets_resolved.csv (set rand)
+  experiments/sanity_D/targets/high_error_S2.csv (set S2)
+
+Units: change |f(x) − f(x′)| in the trained model's prediction at the target, σ of the target variable.
+AOPC: per target, the mean change over the finite k (single entries: k = 5, 50, 500, 5000, 50000, 500000; fields: k = 1, 2, 5, 10, 20, 50, 100); k = 0 and all are left out. Random entries and random orders are averaged over their 3 draws per target and k first.
+Correlation: per target, the 166 single-field changes against the field shares of |trained IG| or |x| (input-only), absolute values; NaN when either side is constant.
+Paired tests: two-sided Wilcoxon signed-rank (scipy.stats.wilcoxon, zero_method='wilcox', method='auto'), paired by target id over the targets where both values are finite; zero differences are dropped by the test and counted as ties. 'trained > other' is strict.
+Bonferroni over the m = 5 tests of each set: p_adj = min(1, 5·p).
+
+== rand (n = 50) ==
+
+AOPC (σ)                                         median     p25        p75        mean
+  single entries, trained model IG               0.2618     0.1462     0.442      0.3536
+  single entries, at random (mean of 3 draws)    0.0213     0.01338    0.06497    0.04562
+  fields, trained model IG                       0.2489     0.1384     0.4723     0.323
+  fields, at random (mean of 3 draws)            0.1085     0.051      0.1908     0.1495
+  fields, input magnitude                        0.1682     0.08312    0.2904     0.2162
+
+Correlation                                      median     p25        p75        > 0              n   NaN
+  Pearson, trained IG                            +0.591     +0.535     +0.681     50/50 (100.0 %)  50  0
+  Pearson, input-only                            +0.230     +0.185     +0.317     50/50 (100.0 %)  50  0
+  Spearman, trained IG                           +0.733     +0.697     +0.780     50/50 (100.0 %)  50  0
+  Spearman, input-only                           +0.387     +0.298     +0.475     50/50 (100.0 %)  50  0
+
+Paired tests (family m = 5)
+  AOPC single entries, trained − random: n 50, median difference 0.2289, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 8.88e-15
+  AOPC fields, trained − random: n 50, median difference 0.132, trained > other 47/50 (94.0 %), ties 0, p 3.09e-12, p_adj 1.54e-11
+  AOPC fields, trained − input-only: n 50, median difference 0.07524, trained > other 41/50 (82.0 %), ties 0, p 6.71e-08, p_adj 3.36e-07
+  Pearson ρ, trained − input-only: n 50, median difference +0.353, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 8.88e-15
+  Spearman ρ, trained − input-only: n 50, median difference +0.346, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 8.88e-15
+
+== S2 (n = 50) ==
+
+AOPC (σ)                                         median     p25        p75        mean
+  single entries, trained model IG               1.723      0.829      4.944      3.649
+  single entries, at random (mean of 3 draws)    0.1625     0.08789    0.3228     0.3123
+  fields, trained model IG                       1.433      0.9467     2.835      2.657
+  fields, at random (mean of 3 draws)            0.7382     0.4634     1.26       1.324
+  fields, input magnitude                        0.9202     0.4745     1.538      1.175
+
+Correlation                                      median     p25        p75        > 0              n   NaN
+  Pearson, trained IG                            +0.582     +0.492     +0.743     50/50 (100.0 %)  50  0
+  Pearson, input-only                            +0.067     -0.036     +0.203     31/50 (62.0 %)   50  0
+  Spearman, trained IG                           +0.733     +0.690     +0.781     50/50 (100.0 %)  50  0
+  Spearman, input-only                           +0.245     +0.134     +0.372     48/50 (96.0 %)   50  0
+
+Paired tests (family m = 5)
+  AOPC single entries, trained − random: n 50, median difference 1.529, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 8.88e-15
+  AOPC fields, trained − random: n 50, median difference 0.6773, trained > other 43/50 (86.0 %), ties 0, p 1.44e-10, p_adj 7.22e-10
+  AOPC fields, trained − input-only: n 50, median difference 0.4382, trained > other 43/50 (86.0 %), ties 0, p 3.09e-09, p_adj 1.54e-08
+  Pearson ρ, trained − input-only: n 50, median difference +0.538, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 8.88e-15
+  Spearman ρ, trained − input-only: n 50, median difference +0.486, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 8.88e-15
+
+IG: m = 16 steps, midpoint rule.

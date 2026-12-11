@@ -1,0 +1,22 @@
+% D3_t: Spearman (full) (rho) and Kendall tau (full) between 166-row rankings.
+% Targets with metrics: rand n = 50, S1 n = 50.
+% Mean: mean over targets of each target's mean over seeds (5) or seed pairs (10).
+% Std (median / max): median and max over targets of each target's sample std (ddof = 1) over seeds or pairs; trained vs. input has no seed spread.
+% τ against the input X: inputs are normalized per feature, so every row's share of |X| is roughly equal and X's ranking is close to flat (especially in full mode). τ against X can sit near 0 for reasons unrelated to the attribution and should not be over-read.
+% All similarity metrics compare absolute values: a map and its sign-flipped copy count as identical.
+% Device: mps (from the metrics CSV).
+\begin{tabular}{llcccc}
+\toprule
+Target set & Comparison & $\rho$ mean & $\rho$ std (median / max) & $\tau$ mean & $\tau$ std (median / max) \\
+\midrule
+rand (n=50) & trained vs. random & 0.73 & 0.00 / 0.01 & 0.22 & 0.03 / 0.06 \\
+rand (n=50) & random vs. random & 0.95 & 0.00 / 0.00 & 0.40 & 0.04 / 0.06 \\
+rand (n=50) & trained vs. input & 0.35 & -- & 0.37 & -- \\
+rand (n=50) & random vs. input & 0.16 & 0.00 / 0.01 & 0.12 & 0.03 / 0.06 \\
+\midrule
+S1 (n=50) & trained vs. random & 0.82 & 0.00 / 0.00 & 0.22 & 0.03 / 0.05 \\
+S1 (n=50) & random vs. random & 0.97 & 0.00 / 0.00 & 0.42 & 0.03 / 0.06 \\
+S1 (n=50) & trained vs. input & 0.38 & -- & 0.28 & -- \\
+S1 (n=50) & random vs. input & 0.23 & 0.00 / 0.00 & $-0.00$ & 0.03 / 0.06 \\
+\bottomrule
+\end{tabular}

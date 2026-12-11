@@ -1,0 +1,10 @@
+{
+  "name": "ui-snapshot",
+  "private": true,
+  "type": "module",
+  "description": "Browser regression check for the GNN-VIEW frontend",
+  "dependencies": {
+    "playwright": "1.49.1",
+    "pngjs": "7.0.0"
+  }
+}

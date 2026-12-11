@@ -1,0 +1,17 @@
+Metric in use: ρ = Pearson (full); τ = Kendall τ between 166-row rankings (full). Bars: T–R trained vs random (mean ± 1 sample std, ddof = 1, over 5 seeds), R–R random vs random (10 seed pairs), T–X trained vs input (single value, no spread), R–X random vs input (5 seeds).
+
+All similarity metrics compare absolute values: a map and its sign-flipped copy count as identical.
+
+τ against the input X: inputs are normalized per feature, so every row's share of |X| is roughly equal and X's ranking is close to flat (especially in full mode). τ against X can sit near 0 for reasons unrelated to the attribution and should not be over-read.
+
+Row 1 y-labels name the metric only; the mode (full) is the one above. The y-axis starts at 0.
+
+Row 3 shows, per target, the random seed whose IG has the highest ρ against the trained IG (the worst case): temperature@925: seed s3; total_precipitation_6hr: seed s2. In rows 3–4, ρ against the trained IG is under the map's title and τ against the trained IG under the ranking's title.
+
+Maps: the target's own component at t−6h, signed, colour scale from the panel's own max |value| with the target node excluded from the scale only. Maps use a local azimuthal-equidistant projection centred on the target; the area drawn is 3,600 km high (its width follows the panel's shape, with equal km on both axes). Rankings: top 10 of 166 rows (component × input step), full-grid shares; the bold row is the slice shown in the map of that row. Row 4: columns 2 and 4 are identical by construction (same timestep and node).
+
+Row 4 rankings are not attributions: each bar is a row's sum of |x| over all nodes, divided by the total over the 166 rows (normalized units; x is input − baseline). After per-feature normalization every row has about the same share (≈ 1/166), so the ranking is near-flat.
+
+Device: mps (from the store meta).
+
+The share axes of the rankings differ between rows: each row (trained, random, input) has its own scale, shared by both targets.

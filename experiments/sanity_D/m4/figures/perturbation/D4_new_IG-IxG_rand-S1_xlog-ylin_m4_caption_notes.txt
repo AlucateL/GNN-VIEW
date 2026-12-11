@@ -1,0 +1,41 @@
+Layout: left half 50 random points (rand), right half 50 worst points (S1). Row 1 (a)–(d): Integrated Gradients (IG) at m = 4, as D4_new columns 1–2; row 2 (e)–(h): Input × Gradient (IxG), as D4_new_IxG columns 1–2; in each half deletion of single entries, then of whole fields. Row 3 (i)–(l): faithfulness correlation, in each half IG then IxG, as column 3 of D4_new and D4_new_IxG.
+
+Deletion test (Bommer et al. 2024; Wickstrøm et al. 2024) and faithfulness correlation (Bhatt et al. 2020; Bommer et al. 2024). Every number is the change |f(x) − f(x′)| in the trained model's prediction at the target, in normalized units (σ of the target variable). 'Remove' = set to the baseline, 0 in normalized space, i.e. the per-feature training mean (the IG baseline, also IxG's: x − baseline = X); forcing and static features are never touched.
+
+IxG (Input × Gradient) = X ⊙ ∂f/∂x: the gradient of the trained model's prediction at the target, evaluated at the real input x, times x minus the baseline (zero in normalized space, as for IG, so x − baseline = X). One gradient at x; it is not IG with one step, which the midpoint rule would evaluate at x/2.
+
+The reference conditions (random entries, random field orders, the input-magnitude orders, 'all' and the 166 single-field changes) do not depend on the attribution: rows 1 and 2 draw the same numbers for them (D4_new's, read from per_target_curves.csv, per_target_fields.csv and input_curves.csv), and row 3's input-only strips are the same in the IG and IxG panels of a half. Only the trained-model curves and correlations differ: IG at m = 4 (ranked_curves.csv, ranked_fields.csv) in row 1, IxG (Step 7d, ixg_curves.csv and ixg_fields.csv) in row 2.
+
+The target's own component at the target node at t−6h (the identity entry) is never removed, in any condition; when its field is removed, it keeps its value. 'All' removes every other entry.
+
+Deletion of single entries: the top-k input entries by |trained IG| (row 1) or |trained IxG| (row 2), by input magnitude (|x|; Step 7e, input_curves.csv), or k random entries (3 draws, averaged per target before the median). Deletion of whole fields: a field is one row of the 166-row ranking (one component at one input step, all nodes); fields removed cumulatively in the order of the trained IG (row 1) or IxG (row 2) field shares, of the input magnitude shares (|x|), or at random (3 orders, averaged per target before the median). Line: median over the panel's targets; band: 25th to 75th percentile.
+
+At k = all every condition removes the same set, so the curves meet there by construction. The meeting is not a result.
+
+At k = 0 nothing is removed, so the change is 0 by definition: the point is drawn, not computed. The x-axes are logarithmic; k = 0 cannot sit on a log axis and is drawn separately, left of the axis break.
+
+The key below row 2 names the conditions (top-k removed, ranked by the trained-model attribution, IG in row 1 and IxG in row 2, by input magnitude, or at random), then two style entries: every curve is a median over the panel's targets (the line style only tells the conditions apart), and its band is the 25th to 75th percentile over targets. Each curve panel's legend gives, in the key's order, per condition, the median over the panel's targets of each target's AOPC, the mean change over the finite k (single entries: k = 5 … 500,000; fields: k = 1 … 100; k = 0 and 'all' left out). With log-spaced k this is the area under the curve as drawn on the log x-axis. The spread, the paired differences and the Wilcoxon tests are in the summary files D4_new_rand-S1_summary_m4.txt (IG) and D4_new_IxG_rand-S1_summary.txt (IxG).
+
+Rows 1 and 2 share one y-range per column: the union of both rows' medians and bands, with room above for the legends, so the IG and IxG curves of the same test and set compare directly. The four columns have their own ranges; row 3 is [−0.5, 1].
+
+Faithfulness correlation: each of the 166 fields is removed alone, and the 166 changes are correlated (Pearson ρ, one dot per target, box over the dots) with the field shares of |trained IG| or |trained IxG|, or of |x| (input-only control). Absolute values on both sides, unlike Bhatt et al. 2020, who use signed attributions and signed changes: the paper reads the absolute ranking.
+
+Row 3, brackets: two-sided Wilcoxon signed-rank test of the Pearson ρ of the trained attribution against that of the input-only control, paired by target (targets where both are finite), Bonferroni-corrected over the m = 6 paired tests of each set in the method's summary file (D4_new_rand-S1_summary_m4.txt (IG) and D4_new_IxG_rand-S1_summary.txt (IxG); the same test and p_adj as there): rand IG: n 50, p 1.78e-15, p_adj 1.07e-14 (****); S1 IG: n 50, p 1.78e-15, p_adj 1.07e-14 (****); rand IxG: n 50, p 1.78e-15, p_adj 1.07e-14 (****); S1 IxG: n 50, p 1.78e-15, p_adj 1.07e-14 (****). Stars: ns > 0.05, * ≤ 0.05, ** ≤ 0.01, *** ≤ 0.001, **** ≤ 0.0001; n/a when p is undefined.
+
+Row 3, targets drawn and targets without a correlation (all 166 changes equal, or constant shares), left out: rand IG: drawn 50 of 50; no correlation: 0 trained IG, 0 input-only; S1 IG: drawn 50 of 50; no correlation: 0 trained IG, 0 input-only; rand IxG: drawn 50 of 50; no correlation: 0 trained IxG, 0 input-only; S1 IxG: drawn 50 of 50; no correlation: 0 trained IxG, 0 input-only.
+
+The field shares in rows 1–3 exclude the identity entry and are renormalised over the rest, so they can differ from those in Fig. 3 (IG) and from the full-grid IxG shares with the identity entry kept (rankings_ixg.npz), strongly for a target whose own row is dominated by the identity entry.
+
+The input-only correlation is a weak contrast: input magnitude is not an explanation of the model. The medians of all categories are in the summary files.
+
+Removing a whole field sets it to its mean everywhere, an input even further from the training distribution than single entries (Hooker et al. 2019); zeroing single entries is already out of distribution, the standard objection to deletion tests.
+
+Targets whose single-entry change at k = all is < 0.01σ (kept, not excluded), counted from the 'all' rows of per_target_curves.csv: rand: 2 of 50; S1: 0 of 50.
+
+The change measures the prediction, not its error against the truth: removing important inputs can lower the error by chance.
+
+Targets: rand: 50; S1: 50, every member of the set. Set: S1. Device: mps (from the curves files). y-axis of rows 1–2: linear scale (this figure has no log version); row 3 linear, [−0.5, 1].
+
+IG: m = 4 steps, midpoint rule.
+
+IxG: one gradient at x.

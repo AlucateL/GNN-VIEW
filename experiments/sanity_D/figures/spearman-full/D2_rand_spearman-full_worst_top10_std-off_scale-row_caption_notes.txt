@@ -1,0 +1,17 @@
+Metric in use: ρ = Spearman (full); τ = Kendall τ between 166-row rankings (full). Set: random set, 50 targets with metrics.
+
+Row 1: one dot per target, its mean over the 5 seeds (T–R, R–X) or the 10 seed pairs (R–R); T–X is a single value per target. Box plot over the dots (median, quartiles, whiskers at 1.5 IQR).
+
+All similarity metrics compare absolute values: a map and its sign-flipped copy count as identical.
+
+τ against the input X: inputs are normalized per feature, so every row's share of |X| is roughly equal and X's ranking is close to flat (especially in full mode). τ against X can sit near 0 for reasons unrelated to the attribution and should not be over-read.
+
+Row 2: the (target, seed) pair of the set with the highest ρ between trained and random IG. Row 3: the target of the set with the highest ρ between trained IG and the input X. Both are worst cases, chosen on purpose.
+
+The slice shown in rows 2–3 is one component at one input step, the same in both maps of a row. Candidates are the trained model's top 10 rows in the full-grid ranking; the one shown has the highest per-slice Pearson (absolute values, nodes inside the crop, identity entry excluded) between the two tensors of the row. Titles give ρ and τ of the whole tensors and the per-slice Pearson of the slice.
+
+Maps: signed values, colour scale from the panel's own max |value| with the target node excluded from the scale only. Rankings: top 10 of 166 rows (component × input step), full-grid shares; in the random and input panels, rows also in the trained top 10 are bold.
+
+Device: mps (from the metrics CSV).
+
+The share axes of the rankings differ between rows: rows 2 and 3 each have their own scale, shared by the two ranking panels of that row.

@@ -1,0 +1,207 @@
+###########################################
+# CONFIGURATION
+###########################################
+stages:
+  - prepare
+  - build
+  - deploy
+
+variables:
+  HELM_TIMEOUT: 30m0s
+  # Helm chart repository (generic-helm-chart v4; published to Harbor as ivia-generic-helm-chart).
+  HELM_CHART: oci://${CI_REGISTRY}/ivia-generic-helm-chart/ivia-generic-helm-chart
+  # 4.6.4+ skips RuntimeClass lookup unless GPU is requested (CI RBAC).
+  # 4.5.0+ supports per-PVC keep. 4.9.0 is the newest published chart we have used.
+  HELM_CHART_VERSION: 4.9.0
+
+  # Public hostnames (no scheme; chart ingress + TLS use https).
+  URL_FRONTEND: gnn-view.ivia.ch
+  URL_BACKEND: gnn-view-api.ivia.ch
+
+  # Kubernetes / Helm release identity.
+  RELEASE_NAME: gnn-view-neurip
+  K8S_NAMESPACE: gnn-view
+
+  # Postgres (chart infrastructure.postgres; password via CI/CD Variables, masked).
+  POSTGRES_DB: gnnview
+  POSTGRES_USER: gnnview
+  # POSTGRES_PASSWORD — required GitLab CI/CD variable (masked).
+  # CARTO_API_KEY — required GitLab CI/CD variable (masked). Carto watermarks tiles without it.
+  # FORCE_BUILD — set to "true" on a manual pipeline run to rebuild images without app source changes.
+
+  # kubectl context on the runner (runner supplies ~/.kube/config; no inline certs).
+  KUBE_CONTEXT: ${K8S_CONTEXT}
+
+  # Harbor registry layout: {CI_REGISTRY}/{HARBOR_PROJECT}/{app}-{layer}
+  # Chart uses components.*.image.repository as the full repo path (see ivia.podSpec in generic-helm-chart).
+  HARBOR_PROJECT: ivialabreg
+  IMAGE_BASE: ${CI_REGISTRY}/${HARBOR_PROJECT}/${CI_PROJECT_NAME}
+
+
+default:
+  tags:
+    - runner-shared
+
+.deployment-trigger-rules:
+  rules:
+    - if: >
+        ($CI_PIPELINE_SOURCE == "push" ||
+         $CI_PIPELINE_SOURCE == "web" ||
+         $CI_PIPELINE_SOURCE == "api") &&
+        ($CI_COMMIT_BRANCH == "master" ||
+         $CI_COMMIT_BRANCH == "main")
+      when: on_success
+
+# Rebuild images only when app sources (or submodule pointer) change.
+.build-trigger-rules:
+  rules:
+    - if: >
+        ($CI_PIPELINE_SOURCE == "push" ||
+         $CI_PIPELINE_SOURCE == "web" ||
+         $CI_PIPELINE_SOURCE == "api") &&
+        ($CI_COMMIT_BRANCH == "master" ||
+         $CI_COMMIT_BRANCH == "main") &&
+        $FORCE_BUILD == "true"
+      when: on_success
+    - if: >
+        ($CI_PIPELINE_SOURCE == "push" ||
+         $CI_PIPELINE_SOURCE == "web" ||
+         $CI_PIPELINE_SOURCE == "api") &&
+        ($CI_COMMIT_BRANCH == "master" ||
+         $CI_COMMIT_BRANCH == "main")
+      changes:
+        - frontend/**/*
+        - backend/**/*
+        - backend/neural-lam
+        - .gitmodules
+      when: on_success
+    - when: never
+
+build:buildah:
+  extends: .build-trigger-rules
+  stage: build
+  image:
+    name: quay.io/buildah/stable:latest
+  variables:
+    STORAGE_DRIVER: overlay
+    BUILDAH_FORMAT: docker
+    BUILDAH_LAYERS: "true"
+    GIT_SUBMODULE_STRATEGY: recursive
+  # Run parallel builds for each app layer.
+  parallel:
+    matrix:
+      - APP_LAYER:
+        - frontend
+        - backend
+  tags:
+    - ivialab-on-premise-cluster
+  timeout: 150m
+  retry: 2
+  before_script:
+    - git submodule sync --recursive
+    - git submodule update --init --recursive
+    # Log into the registry before building/pushing images.
+    - buildah login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" "${CI_REGISTRY}"
+  script:
+    - |
+      if [ -z "${CI_REGISTRY}" ] || [ -z "${HARBOR_PROJECT}" ] || [ -z "${CI_PROJECT_NAME}" ]; then
+        echo "ERROR: CI_REGISTRY, HARBOR_PROJECT, or CI_PROJECT_NAME is not set."
+        exit 1
+      fi
+    - IMG="${IMAGE_BASE}-${APP_LAYER}:neurip"
+    - CACHE_REF="${IMAGE_BASE}-cache"
+    # Shared layer cache for frontend and backend. --cache-to can EOF on Harbor
+    # for large backend layers; never let that block pushing the image.
+    - |
+      set +e
+      buildah bud \
+        --layers \
+        --target production \
+        --cache-from "${CACHE_REF}" \
+        --cache-to "${CACHE_REF}" \
+        --file "./${APP_LAYER}/Dockerfile" \
+        --tag "${IMG}" \
+        "./${APP_LAYER}"
+      bud_rc=$?
+      set -e
+      if [ "${bud_rc}" -ne 0 ]; then
+        echo "WARN: buildah bud exited ${bud_rc} (often --cache-to to ${CACHE_REF})."
+        if buildah inspect "${IMG}" >/dev/null 2>&1; then
+          echo "WARN: local image ${IMG} exists; skipping rebuild, proceeding to push."
+        else
+          echo "WARN: rebuilding without --cache-to so the image can still be pushed."
+          buildah bud \
+            --layers \
+            --target production \
+            --cache-from "${CACHE_REF}" \
+            --file "./${APP_LAYER}/Dockerfile" \
+            --tag "${IMG}" \
+            "./${APP_LAYER}"
+        fi
+      fi
+    - buildah push "${IMG}"
+
+.deploy-template:
+  extends: .deployment-trigger-rules
+  image:
+    name: alpine/helm:3.14.1
+    entrypoint: [ "bash" ]
+  before_script:
+    - export KUBECONFIG="${KUBECONFIG:-${HOME}/.kube/config}"
+    - |
+      if [ -z "${KUBE_CONTEXT}" ]; then
+        echo "ERROR: KUBE_CONTEXT is not set."
+        exit 1
+      fi
+      if [ -z "${K8S_NAMESPACE}" ]; then
+        echo "ERROR: K8S_NAMESPACE is not set."
+        echo "An empty namespace makes Helm treat the next flag (--install) as the namespace name."
+        exit 1
+      fi
+    # Log into docker registry.
+    - echo "${CI_REGISTRY_PASSWORD}" | helm registry login -u "${CI_REGISTRY_USER}" --password-stdin "${CI_REGISTRY}"
+
+deploy:
+  extends: .deploy-template
+  stage: deploy
+  needs:
+    - job: build:buildah
+      optional: true
+  script:
+    - |
+      if [ -z "${IMAGE_BASE}" ]; then
+        echo "ERROR: IMAGE_BASE is not set."
+        exit 1
+      fi
+      echo "Container images (must match build:buildah tags):"
+      echo "  ${IMAGE_BASE}-frontend:neurip"
+      echo "  ${IMAGE_BASE}-backend:neurip"
+      echo "Helm chart: ${HELM_CHART}:${HELM_CHART_VERSION}"
+    - >
+      helm upgrade
+      ${RELEASE_NAME}
+      ${HELM_CHART}
+      --kube-context "${KUBE_CONTEXT}"
+      --version ${HELM_CHART_VERSION}
+      --namespace "${K8S_NAMESPACE}"
+      --install
+      --atomic
+      -f "helm/values.yaml"
+      --timeout "${HELM_TIMEOUT}"
+      --set infrastructure.postgres.database="${POSTGRES_DB}"
+      --set infrastructure.postgres.username="${POSTGRES_USER}"
+      --set infrastructure.postgres.password="${POSTGRES_PASSWORD}"
+      --set "components.frontend.image.repository=${IMAGE_BASE}-frontend"
+      --set "components.frontend.image.tag=neurip"
+      --set "components.frontend.image.pullPolicy=Always"
+      --set "components.frontend.ingress.url=${URL_FRONTEND}"
+      --set "components.frontend.extraEnv.BACKEND_URL=${URL_BACKEND}"
+      --set "components.frontend.extraEnv.CARTO_API_KEY=${CARTO_API_KEY}"
+      --set "components.backend.image.repository=${IMAGE_BASE}-backend"
+      --set "components.backend.image.tag=neurip"
+      --set "components.backend.image.pullPolicy=Always"
+      --set "components.backend.ingress.url=${URL_BACKEND}"
+      --set "components.backend.extraEnv.CORS_ORIGINS=https://${URL_FRONTEND}"
+  environment:
+    url: https://$URL_FRONTEND
+    name: $CI_PROJECT_NAME/$CI_COMMIT_REF_SLUG

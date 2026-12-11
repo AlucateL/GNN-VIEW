@@ -1,0 +1,127 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+.venv*/
+venv/
+.env
+
+# ML artifacts
+*.pt
+*.pth
+*.h5
+*.pkl
+*.onnx
+
+# cache and log files
+*.log
+*.cache
+*.tmp
+
+# OS
+.DS_Store
+
+# Add graphs
+!/data/graphs/**/*
+!/backend/data/**/*
+/backend/data/ig_cache/
+# Synthetic scaling-benchmark graphs, written by scripts/benchmark_graph_scaling.py. They
+# live under data/graphs because that is the only directory load_graph resolves, but they
+# are generated fixtures, not shipped presets -- ~270 MB that the blanket un-ignore above
+# would otherwise stage on any `git add -A`. Removed by the script's `cleanup` phase.
+/backend/data/graphs/bench_scaling_*/
+
+# Add dataset, static files and model checkpoints
+!/data/era5_datasets/static/*
+!/data/era5_datasets/forcing/*
+!/data/paper_checkpoints/*
+!/data/grid/*
+
+*.hello.py
+
+# Session notes
+CHANGES.md
+USER_GUIDANCE.md
+
+# Next.js build cache
+.next/
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# ignore all folders that start with .venv
+.venv*/
+
+# ignore old neural-lam
+models/neural-lam/
+
+anemoi-dataset.zarr
+
+# ERA5 pre-downloaded windows (local dev cache)
+data/era5_cache/
+
+
+# macOS Finder metadata — regenerated whenever a folder is opened
+.DS_Store
+
+# Data the tool needs at runtime is not kept in git. It ships as the data bundle that
+# backend/src/fetch_data.py downloads into the data folder (docker-compose.yml, DATA_DIR).
+# Listed explicitly because the un-ignore rules above would otherwise re-admit them.
+/backend/data/era5_datasets/aug2020.zarr/
+/backend/data/ocean_datasets/analysis_ocean.zarr/
+/backend/data/ocean_datasets/ifs_forcing.zarr/
+/backend/data/graphs/global_multiscale/
+/backend/data/graphs/global_hierarchical/
+/backend/data/graphs/ocean_hierarchical/
+/backend/data/graphs/ocean_cluster/
+/backend/data/.data_bundle_sha256
+/backend/data/.data_bundle.tar.part
+# Tracked in the development repository (only left out of the public export), so this rule
+# matters only in the public tree, where the bundle fills it.
+/backend/data/precomputed/
+# Graphs uploaded through the UI get a random 16-hex-digit folder name.
+/backend/data/graphs/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/
+/backend/data/uploaded_models/
+
+# Node.js dependencies and build output
+node_modules/
+.next/
+.npm/
+
+claude_md/
+# Scripted TorchScript models — untracked deliberately. 335 MB, and production reads them from
+# the Longhorn PVC at /usr/data (the Dockerfile no longer copies them), so the repo copies serve
+# only local docker-compose, which bind-mounts ./backend/data and finds them on disk.
+# They also embed the absolute source path of whoever exported them, which TorchScript prints
+# in any traceback. Regenerate: scripts/export_seacast.py, data/paper_checkpoints/export_torchscript.py
+/backend/data/paper_checkpoints/*_scripted.pt
+
+# Reviewer point D sanity checks (design_docs/design/neurips_review_D_XAI_sanity_checks/).
+# Per-target tensors (~135 MB per target), the golden Fig. 3 snapshot and the test/dev output
+# roots stay local; rankings.npz, done and models/models.json are committed. models/*.pt is
+# covered by the global *.pt rule above.
+experiments/sanity_D/attributions/**/*.npy
+# rerun roots (config_m<N>.yaml): same per-target tensors under m<N>/
+experiments/sanity_D/m[0-9]*/attributions/**/*.npy
+# IG completeness tensors per target and m (design_docs/design/neurips_review_IG_completeness/)
+experiments/sanity_D/completeness/**/*.npy
+experiments/sanity_D/_testrun/
+experiments/sanity_D/_dev*/
+experiments/sanity_D/reference/
+
+# Elephant session registry for auto-doubts (ephemeral session names)
+design_docs/tasks/*/.elephant_sessions
+
+# Pre-move copy of the data folder (commit 63f11a0 moved data under backend/). Kept on disk
+# because a few scripts still write download caches and defect graphs there; never committed.
+/data/
+
+# ui_snapshot tool: dependencies and recordings
+/scripts/ui_snapshot/node_modules/
+/scripts/ui_snapshot/package-lock.json

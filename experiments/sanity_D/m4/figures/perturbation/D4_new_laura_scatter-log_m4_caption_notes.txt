@@ -1,0 +1,35 @@
+Deletion test (Bommer et al. 2024; Wickstrøm et al. 2024) and faithfulness correlation (Bhatt et al. 2020; Bommer et al. 2024) on the two Fig. 3 targets, temperature@925 and total_precipitation_6hr, at 2020-08-27T12:00 UTC, node 21619 (31.50°, -93.00°). Every number is the change |f(x) − f(x′)| in the trained model's prediction at the target, in normalized units (σ of the target variable). 'Remove' = set to the baseline, 0 in normalized space, i.e. the per-feature training mean (the IG baseline); forcing and static features are never touched.
+
+The target's own component at the target node at t−6h (the identity entry) is never removed, in any condition; when its field is removed, it keeps its value. 'All' removes every other entry.
+
+Row 1, columns 1 and 3, deletion of single entries: the top-k input entries by |trained IG|, by input magnitude (|x|; Step 7e, laura_input_curves.csv), or k random entries. Columns 2 and 4, deletion of whole fields: a field is one row of the 166-row ranking (one component at one input step, all nodes); fields removed cumulatively in the order of the trained IG field shares, of the input magnitude shares (|x|), or at random (the key below row 1). Each panel is one target: trained IG and input magnitude are one measurement per k; the random line ('at random' in the key below row 1) is the mean of 3 draws (entries) or 3 orders (fields), and its band is the min–max over those 3 draws, not a spread over targets.
+
+The left half of the figure is temperature@925, the right half total_precipitation_6hr.
+
+At k = all every condition removes the same set, so the curves meet there by construction. The meeting is not a result.
+
+At k = 0 nothing is removed, so the change is 0 by definition: the point is drawn, not computed. The x-axes are logarithmic; k = 0 cannot sit on a log axis and is drawn separately, left of the axis break.
+
+In the field-deletion panels the tick at k = 100 has no label (it would overlap 'all' at 166); the point is drawn.
+
+The key below row 1 names the conditions. Each row-1 panel's legend gives, in the key's order, per condition, this target's AOPC, the mean change over the finite k (single entries: k = 5 … 500,000; fields: k = 1 … 100; k = 0 and 'all' left out); for random, the mean of the 3 per-draw AOPCs, which equals the AOPC of the drawn mean line. With log-spaced k this is the area under the curve as drawn on the log x-axis. The per-draw min and max are in the summary file D4_new_laura_summary_m4.txt.
+
+Row 2, faithfulness correlation: each of the 166 fields is removed alone, and the 166 changes are correlated with the field shares of |trained IG| or of |x| (input-only control). Absolute values on both sides, unlike Bhatt et al. 2020, who use signed attributions and signed changes: the paper reads the absolute ranking. One dot per field: x = its share (%), y = the change when that field alone is removed (σ). Each panel prints Pearson ρ and Spearman, as in the summary file.
+
+The field shares here exclude the identity entry and are renormalised over the rest, so they differ from Fig. 3's sidebar (rankings.npz, identity entry included): temperature@925: the target's own row (temperature@925, t−6h) falls from 0.151 (rank 1 in Fig. 3) to 0.029 (and leaves the top 5); the top-10 order changes; total_precipitation_6hr: the target's own row (total_precipitation_6hr, t−6h) falls from 0.00208 (rank 99 in Fig. 3) to 0.00204 (rank 101); the top-10 order is unchanged.
+
+The input-only correlation is a weak contrast: input magnitude is not an explanation of the model. It is positive, but below that of trained IG for both targets.
+
+Each panel has its own y-axis: the panels are read for the trend of each condition, not compared in absolute size.
+
+Removing a whole field sets it to its mean everywhere, an input even further from the training distribution than single entries (Hooker et al. 2019); zeroing single entries is already out of distribution, the standard objection to deletion tests.
+
+The change measures the prediction, not its error against the truth: removing important inputs can lower the error by chance.
+
+Device: mps (from the Laura curves files). Row 1 y-axis: linear.
+
+The black line is the least-squares fit of the change on the share, on the linear values (all 166 fields). The trained IG panels label the top 3 fields by trained IG share (identity entry excluded).
+
+Both axes logarithmic, to spread the cloud. The fit is the same linear fit, drawn as a curve, only where it is positive and over the range of the drawn points; it is not refitted on log values. Points with a share or change ≤ 0 are not drawn: temperature@925 trained IG: 0; temperature@925 input-only: 0; total_precipitation_6hr trained IG: 0; total_precipitation_6hr input-only: 0.
+
+IG: m = 4 steps, midpoint rule.

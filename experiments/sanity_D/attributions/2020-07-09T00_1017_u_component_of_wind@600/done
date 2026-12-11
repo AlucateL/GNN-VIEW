@@ -1,0 +1,21 @@
+{
+  "target_id": "2020-07-09T00_1017_u_component_of_wind@600",
+  "component": "u_component_of_wind@600",
+  "time": "2020-07-09T00",
+  "sets": [
+    "rand"
+  ],
+  "device": "mps",
+  "ig_steps": 16,
+  "ig_batch_size": 4,
+  "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "data_source": "gcs",
+  "data_zarr": "1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr",
+  "node": 1017,
+  "node_lat": -16.5,
+  "node_lon": 12.0,
+  "seconds_fetch": 4.171457458985969,
+  "seconds_ig_total": 93.07154154099408
+}

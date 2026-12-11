@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-03-14T06_15050_temperature@250",
+  "component": "temperature@250",
+  "node": 15050,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 5.213451666990295,
+  "seconds_load": 0.019713499990757555
+}

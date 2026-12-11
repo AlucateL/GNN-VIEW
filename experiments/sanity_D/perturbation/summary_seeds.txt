@@ -1,0 +1,12 @@
+config: /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/config.yaml
+curves: /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/perturbation/per_target_curves_seeds.csv (3312 rows, 138 targets, 24 rows per target)
+conditions: random_ig_s1, random_ig_s2, random_ig_s3, random_ig_s4  ks: [5, 50, 500, 5000, 50000, 500000, 'all']  batch: 4
+devices in the curves file: mps
+
+cross-run check, trained_ig recomputed vs per_target_curves.csv, tolerance 0.001 (normalized units, absolute):
+  this run: largest |difference| 1.32e-05 at 2020-07-26T18_14817_vertical_velocity@200, k = 50 (138 target(s) checked)
+  targets written in earlier runs passed the check when they were written (the run fails otherwise)
+
+this run: device mps, 138 target(s) computed, 0 already present, total 4488.8 s
+mean seconds per computed target: 32.5
+skipped as not done: 0

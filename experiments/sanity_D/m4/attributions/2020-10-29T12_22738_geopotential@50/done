@@ -1,0 +1,57 @@
+{
+  "target_id": "2020-10-29T12_22738_geopotential@50",
+  "component": "geopotential@50",
+  "time": "2020-10-29T12",
+  "sets": [
+    "rand"
+  ],
+  "device": "mps",
+  "ig_steps": 4,
+  "ig_batch_size": 4,
+  "git_hash": "3fa23be406348e4343fde2a5979860c1cad9c472",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "source_root": "/Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D",
+  "inputs_from": "stored",
+  "data_source": "gcs",
+  "node": 22738,
+  "node_lat": 76.5,
+  "node_lon": -79.5,
+  "seconds_fetch": 0.06268779200036079,
+  "seconds_ig_total": 26.367843791958876,
+  "check": {
+    "has_reference": true,
+    "max_abs_diff": 2.9132934287190437e-08,
+    "max_abs_ref": 1.0568736791610718,
+    "rel_diff": 2.756519994926514e-08,
+    "values_ok": true,
+    "top10_set_same": true,
+    "top10_rows": [
+      0,
+      1,
+      83,
+      32,
+      9,
+      27,
+      33,
+      2,
+      34,
+      31
+    ],
+    "top10_rows_ref": [
+      0,
+      1,
+      83,
+      32,
+      9,
+      27,
+      33,
+      2,
+      34,
+      31
+    ],
+    "swaps": [],
+    "top10_ok": true,
+    "passed": true
+  }
+}

@@ -1,0 +1,141 @@
+IG rerun check: m = 4; reference completeness/<target_id>/ig_m004.npy; pass: max|IG_4 - IG_ref| <= 0.001 * max|IG_ref| and top-10 rows equal up to swaps between rows < 0.05 pp apart
+2020-08-27T12_21619_temperature@925  sets=laura  reference yes  PASS  rel_diff=6.176e-08  top10_set_same=yes  swaps: none
+2020-08-27T12_21619_total_precipitation_6hr  sets=laura  reference yes  PASS  rel_diff=7.436e-07  top10_set_same=yes  swaps: none
+2020-02-03T18_18251_v_component_of_wind@1000  sets=rand  reference yes  PASS  rel_diff=5.284e-07  top10_set_same=yes  swaps: none
+2020-06-14T00_25600_temperature@700  sets=rand  reference yes  PASS  rel_diff=3.325e-08  top10_set_same=yes  swaps: none
+2020-02-02T12_3708_v_component_of_wind@300  sets=rand  reference yes  PASS  rel_diff=1.228e-06  top10_set_same=yes  swaps: none
+2020-02-05T12_28343_u_component_of_wind@250  sets=rand  reference yes  PASS  rel_diff=2.270e-06  top10_set_same=yes  swaps: none
+2020-10-03T12_20551_v_component_of_wind@925  sets=rand  reference yes  PASS  rel_diff=1.698e-06  top10_set_same=yes  swaps: none
+2020-10-22T12_4946_u_component_of_wind@200  sets=rand  reference yes  PASS  rel_diff=2.504e-07  top10_set_same=yes  swaps: none
+2020-11-11T18_10084_temperature@925  sets=rand  reference yes  PASS  rel_diff=7.359e-08  top10_set_same=yes  swaps: none
+2020-05-19T12_27201_specific_humidity@150  sets=rand  reference yes  PASS  rel_diff=1.016e-07  top10_set_same=yes  swaps: none
+2020-10-20T18_8194_v_component_of_wind@100  sets=rand  reference yes  PASS  rel_diff=1.424e-07  top10_set_same=yes  swaps: none
+2020-11-05T06_14567_u_component_of_wind@400  sets=rand  reference yes  PASS  rel_diff=1.306e-06  top10_set_same=yes  swaps: none
+2020-06-18T12_1887_specific_humidity@300  sets=rand  reference yes  PASS  rel_diff=4.538e-07  top10_set_same=yes  swaps: none
+2020-07-27T12_2560_vertical_velocity@600  sets=rand  reference yes  PASS  rel_diff=4.788e-07  top10_set_same=yes  swaps: none
+2020-11-18T18_5457_vertical_velocity@200  sets=rand  reference yes  PASS  rel_diff=1.027e-06  top10_set_same=yes  swaps: none
+2020-08-25T12_22204_specific_humidity@50  sets=rand  reference yes  PASS  rel_diff=9.871e-08  top10_set_same=yes  swaps: none
+2020-09-20T06_1515_temperature@200  sets=rand  reference yes  PASS  rel_diff=7.598e-07  top10_set_same=yes  swaps: none
+2020-12-30T18_26444_temperature@850  sets=rand  reference yes  PASS  rel_diff=8.257e-08  top10_set_same=yes  swaps: none
+2020-09-11T18_21643_v_component_of_wind@1000  sets=rand  reference yes  PASS  rel_diff=1.284e-06  top10_set_same=yes  swaps: none
+2020-03-14T06_15050_temperature@250  sets=rand  reference yes  PASS  rel_diff=2.948e-07  top10_set_same=yes  swaps: none
+2020-07-06T06_11139_geopotential@200  sets=rand  reference yes  PASS  rel_diff=1.374e-08  top10_set_same=yes  swaps: none
+2020-02-28T00_19958_v_component_of_wind@700  sets=rand  reference yes  PASS  rel_diff=3.971e-07  top10_set_same=yes  swaps: none
+2020-12-12T18_7483_v_component_of_wind@700  sets=rand  reference yes  PASS  rel_diff=6.316e-07  top10_set_same=yes  swaps: none
+2020-12-29T18_11826_temperature@600  sets=rand  reference yes  PASS  rel_diff=1.442e-07  top10_set_same=yes  swaps: none
+2020-12-06T12_1641_temperature@250  sets=rand  reference yes  PASS  rel_diff=2.973e-07  top10_set_same=yes  swaps: none
+2020-06-25T12_6955_vertical_velocity@100  sets=rand  reference yes  PASS  rel_diff=1.060e-06  top10_set_same=yes  swaps: none
+2020-06-23T00_19696_geopotential@850  sets=rand  reference yes  PASS  rel_diff=1.438e-07  top10_set_same=yes  swaps: none
+2020-06-27T18_8370_temperature@100  sets=rand  reference yes  PASS  rel_diff=3.259e-07  top10_set_same=yes  swaps: none
+2020-07-31T06_26022_v_component_of_wind@200  sets=rand  reference yes  PASS  rel_diff=1.907e-06  top10_set_same=yes  swaps: none
+2020-06-13T12_24843_specific_humidity@50  sets=rand  reference yes  PASS  rel_diff=9.108e-07  top10_set_same=yes  swaps: none
+2020-08-24T18_1978_v_component_of_wind@400  sets=rand  reference yes  PASS  rel_diff=6.310e-07  top10_set_same=yes  swaps: none
+2020-04-27T12_24836_v_component_of_wind@925  sets=rand  reference yes  PASS  rel_diff=6.814e-07  top10_set_same=yes  swaps: none
+2020-06-12T18_23577_vertical_velocity@100  sets=rand  reference yes  PASS  rel_diff=6.354e-07  top10_set_same=yes  swaps: none
+2020-05-25T18_10608_vertical_velocity@700  sets=rand  reference yes  PASS  rel_diff=3.426e-07  top10_set_same=yes  swaps: none
+2020-03-31T06_16684_v_component_of_wind@250  sets=rand  reference yes  PASS  rel_diff=2.192e-06  top10_set_same=yes  swaps: none
+2020-02-22T18_7312_vertical_velocity@250  sets=rand  reference yes  PASS  rel_diff=4.984e-07  top10_set_same=yes  swaps: none
+2020-10-29T12_22738_geopotential@50  sets=rand  reference yes  PASS  rel_diff=2.757e-08  top10_set_same=yes  swaps: none
+2020-10-22T18_19428_v_component_of_wind@1000  sets=rand  reference yes  PASS  rel_diff=3.225e-06  top10_set_same=yes  swaps: none
+2020-06-26T06_5522_v_component_of_wind@400  sets=rand  reference yes  PASS  rel_diff=1.188e-06  top10_set_same=yes  swaps: none
+2020-10-20T12_14894_u_component_of_wind@500  sets=rand  reference yes  PASS  rel_diff=5.044e-06  top10_set_same=yes  swaps: none
+2020-07-09T00_1017_u_component_of_wind@600  sets=rand  reference yes  PASS  rel_diff=4.701e-07  top10_set_same=yes  swaps: none
+2020-02-22T18_4509_specific_humidity@500  sets=rand  reference yes  PASS  rel_diff=2.281e-07  top10_set_same=yes  swaps: none
+2020-06-14T06_18249_v_component_of_wind@200  sets=rand  reference yes  PASS  rel_diff=5.580e-07  top10_set_same=yes  swaps: none
+2020-06-26T06_17139_vertical_velocity@300  sets=rand  reference yes  PASS  rel_diff=1.179e-06  top10_set_same=yes  swaps: none
+2020-01-31T00_11838_v_component_of_wind@925  sets=rand  reference yes  PASS  rel_diff=8.706e-07  top10_set_same=yes  swaps: none
+2020-08-26T12_16886_u_component_of_wind@500  sets=rand  reference yes  PASS  rel_diff=5.378e-07  top10_set_same=yes  swaps: none
+2020-02-04T06_22687_u_component_of_wind@500  sets=rand  reference yes  PASS  rel_diff=1.901e-07  top10_set_same=yes  swaps: none
+2020-04-24T06_903_u_component_of_wind@925  sets=rand  reference yes  PASS  rel_diff=7.515e-07  top10_set_same=yes  swaps: none
+2020-05-10T18_28530_temperature@850  sets=rand  reference yes  PASS  rel_diff=3.228e-07  top10_set_same=yes  swaps: none
+2020-03-21T18_13813_specific_humidity@700  sets=rand  reference yes  PASS  rel_diff=1.024e-07  top10_set_same=yes  swaps: none
+2021-01-08T00_931_vertical_velocity@300  sets=rand  reference yes  PASS  rel_diff=5.470e-07  top10_set_same=yes  swaps: none
+2020-03-29T00_2261_vertical_velocity@200  sets=rand  reference yes  PASS  rel_diff=5.241e-07  top10_set_same=yes  swaps: none
+2020-11-03T18_24212_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=1.111e-07  top10_set_same=yes  swaps: none
+2020-11-04T00_24576_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=8.737e-08  top10_set_same=yes  swaps: none
+2020-03-26T18_25997_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=3.416e-08  top10_set_same=yes  swaps: none
+2020-10-25T00_24093_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=2.484e-08  top10_set_same=yes  swaps: none
+2020-11-04T18_23969_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=8.691e-08  top10_set_same=yes  swaps: none
+2020-10-24T18_24093_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=1.244e-07  top10_set_same=yes  swaps: none
+2020-10-23T18_23973_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=8.868e-07  top10_set_same=yes  swaps: none
+2020-06-27T00_21868_specific_humidity@100  sets=S2,S1  reference yes  PASS  rel_diff=1.270e-06  top10_set_same=yes  swaps: none
+2020-11-03T12_23850_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=3.391e-07  top10_set_same=yes  swaps: none
+2020-11-04T06_24818_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=1.178e-07  top10_set_same=yes  swaps: none
+2020-04-01T00_25998_vertical_velocity@50  sets=S2,S1  reference yes  PASS  rel_diff=7.934e-08  top10_set_same=yes  swaps: none
+2020-06-27T06_21868_specific_humidity@100  sets=S2,S1  reference yes  PASS  rel_diff=1.609e-09  top10_set_same=yes  swaps: none
+2020-06-27T12_21988_specific_humidity@100  sets=S2  reference yes  PASS  rel_diff=5.395e-09  top10_set_same=yes  swaps: none
+2020-01-21T12_23999_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=1.009e-06  top10_set_same=yes  swaps: none
+2020-02-06T06_6218_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=8.692e-07  top10_set_same=yes  swaps: none
+2020-01-14T00_12524_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=1.855e-06  top10_set_same=yes  swaps: none
+2020-02-17T06_6699_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=4.475e-07  top10_set_same=yes  swaps: none
+2020-05-23T06_14220_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=3.127e-07  top10_set_same=yes  swaps: none
+2020-05-21T06_15655_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=8.923e-07  top10_set_same=yes  swaps: none
+2020-05-12T00_12642_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=7.431e-07  top10_set_same=yes  swaps: none
+2020-03-01T06_4397_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=6.008e-07  top10_set_same=yes  swaps: none
+2021-01-10T06_12146_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=4.759e-07  top10_set_same=yes  swaps: none
+2020-05-09T06_27167_total_precipitation_6hr  sets=S2  reference yes  PASS  rel_diff=2.045e-07  top10_set_same=yes  swaps: none
+2020-07-19T12_22111_specific_humidity@100  sets=S2  reference yes  PASS  rel_diff=5.164e-07  top10_set_same=yes  swaps: none
+2020-07-17T12_21986_specific_humidity@100  sets=S2  reference yes  PASS  rel_diff=7.102e-08  top10_set_same=yes  swaps: none
+2020-07-20T00_22354_specific_humidity@100  sets=S2  reference yes  PASS  rel_diff=4.342e-07  top10_set_same=yes  swaps: none
+2020-08-05T12_22584_specific_humidity@100  sets=S2  reference yes  PASS  rel_diff=1.971e-07  top10_set_same=yes  swaps: none
+2020-05-16T18_21737_specific_humidity@100  sets=S2  reference yes  PASS  rel_diff=6.817e-07  top10_set_same=yes  swaps: none
+2020-05-17T00_21616_specific_humidity@100  sets=S2  reference yes  PASS  rel_diff=2.195e-08  top10_set_same=yes  swaps: none
+2020-07-31T12_22105_specific_humidity@100  sets=S2  reference yes  PASS  rel_diff=7.933e-08  top10_set_same=yes  swaps: none
+2020-09-16T00_24649_v_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=2.039e-07  top10_set_same=yes  swaps: none
+2020-09-16T18_25499_v_component_of_wind@850  sets=S2  reference yes  PASS  rel_diff=6.219e-07  top10_set_same=yes  swaps: none
+2020-09-16T12_25256_v_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=7.860e-07  top10_set_same=yes  swaps: none
+2020-09-16T06_24892_v_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=4.442e-07  top10_set_same=yes  swaps: none
+2020-04-08T06_14446_v_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=8.620e-07  top10_set_same=yes  swaps: none
+2020-09-22T12_24044_v_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=3.727e-07  top10_set_same=yes  swaps: none
+2020-09-22T12_24044_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=2.623e-07  top10_set_same=yes  swaps: none
+2020-07-01T06_25205_v_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=1.905e-06  top10_set_same=yes  swaps: none
+2020-09-05T06_9706_v_component_of_wind@850  sets=S2  reference yes  PASS  rel_diff=3.386e-07  top10_set_same=yes  swaps: none
+2020-04-10T00_16012_v_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=1.302e-06  top10_set_same=yes  swaps: none
+2020-10-27T06_9265_v_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=3.263e-07  top10_set_same=yes  swaps: none
+2020-09-22T06_24163_u_component_of_wind@925  sets=S2  reference yes  PASS  rel_diff=3.658e-07  top10_set_same=yes  swaps: none
+2020-07-01T06_25205_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=8.972e-07  top10_set_same=yes  swaps: none
+2020-09-16T18_25499_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=3.958e-07  top10_set_same=yes  swaps: none
+2020-04-10T00_16012_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=5.767e-07  top10_set_same=yes  swaps: none
+2020-09-17T00_25863_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=4.637e-07  top10_set_same=yes  swaps: none
+2020-04-09T06_15289_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=7.378e-07  top10_set_same=yes  swaps: none
+2020-11-12T12_28670_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=9.530e-07  top10_set_same=yes  swaps: none
+2020-02-15T06_26360_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=3.452e-07  top10_set_same=yes  swaps: none
+2020-12-07T06_597_10m_v_component_of_wind  sets=S2  reference yes  PASS  rel_diff=2.294e-06  top10_set_same=yes  swaps: none
+2020-03-31T18_25877_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-07-21T00_23971_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-10-13T06_23259_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-07-31T12_24092_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-07-19T12_23972_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-06-25T12_23972_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-01-08T00_25996_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-03-26T12_25875_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-06-14T00_24214_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-11-04T12_24211_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-01-08T18_25875_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-10-31T18_23971_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-07-21T12_24214_vertical_velocity@100  sets=S1  no reference (no completeness target)
+2020-10-24T00_24094_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-10-23T06_23850_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-06-25T18_23972_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-01-07T18_25753_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-10-09T12_21496_vertical_velocity@150  sets=S1  no reference (no completeness target)
+2020-10-23T00_24092_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-07-20T18_24092_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-04-02T00_25997_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-11-01T18_23970_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-04-05T00_13373_vertical_velocity@150  sets=S1  no reference (no completeness target)
+2020-11-03T06_23974_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-01-21T18_14704_vertical_velocity@150  sets=S1  no reference (no completeness target)
+2020-10-24T12_23851_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-01-26T00_5368_vertical_velocity@200  sets=S1  no reference (no completeness target)
+2020-06-18T12_24334_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-04-01T12_26483_vertical_velocity@100  sets=S1  no reference (no completeness target)
+2020-09-20T06_24092_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-12-09T06_23971_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-11-05T00_24212_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-11-20T18_13978_vertical_velocity@150  sets=S1  no reference (no completeness target)
+2020-01-08T06_26117_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-01-26T06_25108_vertical_velocity@150  sets=S1  no reference (no completeness target)
+2020-07-26T18_14817_vertical_velocity@200  sets=S1  no reference (no completeness target)
+2020-06-25T00_24335_vertical_velocity@50  sets=S1  no reference (no completeness target)
+2020-11-06T18_23974_vertical_velocity@50  sets=S1  no reference (no completeness target)

@@ -1,0 +1,78 @@
+# Reviewer #1 point D: attribution sanity checks — rerun at m = 4 (the paper version).
+# Design: design_docs/design/neurips_review_D_XAI_sanity_checks/neurips_review_D_XAI_sanity_checks.md
+#   ("Rerun at m = 4", "Any step count, one config").
+# A copy of config.yaml with ig.steps: 4. Writes under experiments/sanity_D/m4/; reads the scan,
+# target lists and completeness data from the main root (source_root), read-only. Every output
+# file name ends in name_suffix. Every other value is identical to config.yaml.
+# Every key is required. Relative paths resolve against the repo root.
+# Strings YAML would reinterpret (times, "off") are quoted.
+
+output_root: experiments/sanity_D/m4     # must end in m<ig.steps>
+source_root: experiments/sanity_D # the main root: scan, targets, completeness (read-only)
+name_suffix: "_m4"                # "_m<ig.steps>": the last part of every output name
+device: auto                      # auto (mps if available, else cpu) | cpu | mps | cuda
+
+paths:
+  models_dir: experiments/sanity_D/models
+  reference_dir: experiments/sanity_D/reference
+  checkpoint: backend/data/paper_checkpoints/graphcast.ckpt
+  reference_model: backend/data/paper_checkpoints/graphcast_scripted.pt
+  timeline: backend/data/paper_checkpoints/graphcast_scripted_timeline_errors.npy
+  laura_zarr: backend/data/era5_datasets/small_2020-08-27T00:00_for_10_steps.zarr
+
+seeds:
+  models: [0, 1, 2, 3, 4]
+  sampling: 42
+  perturbation: 43
+
+ig:
+  steps: 4                       # the rerun's m; need not be in completeness.steps
+  batch_size: 4
+
+data:                             # ERA5 test-set data window; prediction times start 2 steps later
+  time_start: "2019-12-31T18"
+  time_end: "2021-01-10T18"
+  gcs_chunk: 40
+
+targets:
+  n_random: 50                    # half land, half ocean
+  n_high_error: 50
+  family_cap: 10
+  time_location_hours: 24
+  time_location_km: 1000
+  rain_thresh_m: 1.0e-4
+  land_sea_threshold: 0.5
+
+active_sets: [S1, S2]
+extra_targets: []
+
+laura:
+  time: "2020-08-27T12:00"
+  lat: 31.5
+  lon: -93.0
+  components: ["temperature@925", total_precipitation_6hr]
+
+metrics:
+  crop_km: 2000
+  topk_k: 1000
+  laura_topk_ks: [100, 1000, 10000]
+
+perturbation:
+  ks: [5, 50, 500, 5000, 50000, 500000, all]
+  draws: 3
+  field_ks: [1, 2, 5, 10, 20, 50, 100, all]   # D4_new field deletion; all = the 166 fields
+
+plot:                             # defaults of the plotting options; the figure notebook's parameter cell overrides them
+  set: S2
+  corr: pearson
+  mode: full
+  seed_std: "off"
+  slice: worst
+  rank_top_n: 10
+
+completeness:                     # IG completeness (design_docs/design/neurips_review_IG_completeness/)
+  steps: [1, 2, 4, 8, 16, 32, 64, 128]   # IG step counts m; must contain ig.steps, c1_steps, fig3_steps
+  c1_steps: 64                      # the m drawn in C1 row 1
+  fig3_steps: 4                     # the m of Fig. 3 (rebuilt 2026-10-10): C1/C2 "Fig. 3" line
+  guide_fit_steps: [16, 32, 64, 128]   # C2 rerun roots: m of the fitted 1/m² guide; each in steps
+  sets: [rand, S2]                  # C2 rows: rand, then one high-error set (must be active)

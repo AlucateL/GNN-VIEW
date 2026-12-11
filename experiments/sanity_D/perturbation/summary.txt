@@ -1,0 +1,13 @@
+config: /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/config.yaml
+curves: /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/perturbation/per_target_curves.csv (4278 rows, 138 targets)
+seed: 43  ks: [5, 50, 500, 5000, 50000, 500000, 'all']  draws: 3  batch: 4
+devices in the curves file: mps
+
+targets with change at all < 0.01 (normalized units), per set:
+  rand: 2 of 50
+  S2: 0 of 50
+  S1: 0 of 50
+
+this run: device mps, 138 target(s) computed, 0 already present, total 4321.2 s
+mean seconds per computed target: 31.3
+skipped as not done: 0

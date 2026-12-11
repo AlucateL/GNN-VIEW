@@ -1,0 +1,144 @@
+{
+  "tolerances": {
+    "vs_reference": 0.0001,
+    "batch4_vs_batch1": 0.0001,
+    "min_pred_diff_vs_trained": 0.001
+  },
+  "batch_check_alphas": [
+    0.125,
+    0.375,
+    0.625,
+    0.875
+  ],
+  "models": [
+    {
+      "name": "trained",
+      "file": "graphcast_trained_reexport.pt",
+      "seed": null,
+      "init_scheme": "trained (graphcast.ckpt)",
+      "n_learnable_params": 5211475,
+      "first_linear_weight_sha256": "498d74a7cb5e5f4c1e8a0b6c600449dd849700cd7a8ad5d8dc7636413df97891",
+      "layernorm_params_sha256": "c69d7334c266d5c4ff476266a2a01c517c39bf88d5091da8ac1c73fd8d1eeb3a",
+      "torch_version": "2.5.1",
+      "device": "mps",
+      "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+      "git_dirty": true,
+      "laura_time": "2020-08-27T12:00",
+      "checks": {
+        "batch4_vs_batch1_max_abs_diff": 1.33514404296875e-05,
+        "vs_reference_max_abs_diff": 1.1444091796875e-05,
+        "passed": true
+      }
+    },
+    {
+      "name": "random_s0",
+      "file": "graphcast_random_s0.pt",
+      "seed": 0,
+      "init_scheme": "PyTorch default reset_parameters: Linear kaiming_uniform(a=sqrt(5)) + uniform bias; LayerNorm weight=1, bias=0",
+      "n_learnable_params": 5211475,
+      "first_linear_weight_sha256": "e0096612663878a7b50732aec41a81e5cc0c56fbe3d7d4df27c3a73d6abfa57d",
+      "layernorm_params_sha256": "346015d44f80d3bf829bf3b6128a93de57c34bb712c789327d3c6ead1e96c32f",
+      "torch_version": "2.5.1",
+      "device": "mps",
+      "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+      "git_dirty": true,
+      "laura_time": "2020-08-27T12:00",
+      "checks": {
+        "batch4_vs_batch1_max_abs_diff": 1.9073486328125e-06,
+        "n_params_equal_to_trained": 0,
+        "all_params_differ_from_trained": true,
+        "vs_trained_pred_max_abs_diff": 23.360858917236328,
+        "n_buffers_identical_to_trained": 26,
+        "passed": true
+      }
+    },
+    {
+      "name": "random_s1",
+      "file": "graphcast_random_s1.pt",
+      "seed": 1,
+      "init_scheme": "PyTorch default reset_parameters: Linear kaiming_uniform(a=sqrt(5)) + uniform bias; LayerNorm weight=1, bias=0",
+      "n_learnable_params": 5211475,
+      "first_linear_weight_sha256": "df00f86a24cc08cbd7b7b6ca07a07507c9d3109794e764932c25750681b6eedb",
+      "layernorm_params_sha256": "346015d44f80d3bf829bf3b6128a93de57c34bb712c789327d3c6ead1e96c32f",
+      "torch_version": "2.5.1",
+      "device": "mps",
+      "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+      "git_dirty": true,
+      "laura_time": "2020-08-27T12:00",
+      "checks": {
+        "batch4_vs_batch1_max_abs_diff": 1.7881393432617188e-06,
+        "n_params_equal_to_trained": 0,
+        "all_params_differ_from_trained": true,
+        "vs_trained_pred_max_abs_diff": 23.51122283935547,
+        "n_buffers_identical_to_trained": 26,
+        "passed": true
+      }
+    },
+    {
+      "name": "random_s2",
+      "file": "graphcast_random_s2.pt",
+      "seed": 2,
+      "init_scheme": "PyTorch default reset_parameters: Linear kaiming_uniform(a=sqrt(5)) + uniform bias; LayerNorm weight=1, bias=0",
+      "n_learnable_params": 5211475,
+      "first_linear_weight_sha256": "61662dad8de2de99a565acb1bb7f7c23632a1bc40e15dc6a562176c260a9d2f3",
+      "layernorm_params_sha256": "346015d44f80d3bf829bf3b6128a93de57c34bb712c789327d3c6ead1e96c32f",
+      "torch_version": "2.5.1",
+      "device": "mps",
+      "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+      "git_dirty": true,
+      "laura_time": "2020-08-27T12:00",
+      "checks": {
+        "batch4_vs_batch1_max_abs_diff": 1.9073486328125e-06,
+        "n_params_equal_to_trained": 0,
+        "all_params_differ_from_trained": true,
+        "vs_trained_pred_max_abs_diff": 23.33605194091797,
+        "n_buffers_identical_to_trained": 26,
+        "passed": true
+      }
+    },
+    {
+      "name": "random_s3",
+      "file": "graphcast_random_s3.pt",
+      "seed": 3,
+      "init_scheme": "PyTorch default reset_parameters: Linear kaiming_uniform(a=sqrt(5)) + uniform bias; LayerNorm weight=1, bias=0",
+      "n_learnable_params": 5211475,
+      "first_linear_weight_sha256": "513a6deffce2f80cac896620d4f565e8d60df8bc12e31ab70f058bbcba22fc30",
+      "layernorm_params_sha256": "346015d44f80d3bf829bf3b6128a93de57c34bb712c789327d3c6ead1e96c32f",
+      "torch_version": "2.5.1",
+      "device": "mps",
+      "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+      "git_dirty": true,
+      "laura_time": "2020-08-27T12:00",
+      "checks": {
+        "batch4_vs_batch1_max_abs_diff": 1.9073486328125e-06,
+        "n_params_equal_to_trained": 0,
+        "all_params_differ_from_trained": true,
+        "vs_trained_pred_max_abs_diff": 23.54150390625,
+        "n_buffers_identical_to_trained": 26,
+        "passed": true
+      }
+    },
+    {
+      "name": "random_s4",
+      "file": "graphcast_random_s4.pt",
+      "seed": 4,
+      "init_scheme": "PyTorch default reset_parameters: Linear kaiming_uniform(a=sqrt(5)) + uniform bias; LayerNorm weight=1, bias=0",
+      "n_learnable_params": 5211475,
+      "first_linear_weight_sha256": "039bf47c8397102801e9531df0f8b7162c35bcd2ab65b241117bad5f41853b0c",
+      "layernorm_params_sha256": "346015d44f80d3bf829bf3b6128a93de57c34bb712c789327d3c6ead1e96c32f",
+      "torch_version": "2.5.1",
+      "device": "mps",
+      "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+      "git_dirty": true,
+      "laura_time": "2020-08-27T12:00",
+      "checks": {
+        "batch4_vs_batch1_max_abs_diff": 3.814697265625e-06,
+        "n_params_equal_to_trained": 0,
+        "all_params_differ_from_trained": true,
+        "vs_trained_pred_max_abs_diff": 23.934555053710938,
+        "n_buffers_identical_to_trained": 26,
+        "passed": true
+      }
+    }
+  ]
+}

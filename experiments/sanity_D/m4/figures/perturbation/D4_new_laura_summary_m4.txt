@@ -1,0 +1,48 @@
+D4_new_laura paper summary: deletion test and faithfulness correlation on the two Fig. 3 (Laura) targets.
+Written by sanity_d/sec_d4_new_laura.py render_d4_new_laura() (figure notebook); independent of set and d4_log. No pass or fail threshold is applied; one target per variable, so no p-values.
+config: experiments/sanity_D/config_m4.yaml
+inputs:
+  experiments/sanity_D/perturbation/laura_curves.csv (single-entry deletion: random_entries, all; its trained_ig rows are not read)
+  experiments/sanity_D/m4/perturbation/laura_ranked_curves.csv (single-entry deletion: trained_ig at m = 4; all_check not read)
+  experiments/sanity_D/perturbation/laura_input_curves.csv (single-entry deletion: input_entries, Step 7e (input-magnitude single-entry deletion, run_08_perturbation.py --input-entries); all_check not read)
+  experiments/sanity_D/perturbation/laura_fields.csv (field deletion: field_random, field_input, field_all, single-field removal; its field_trained rows are not read)
+  experiments/sanity_D/m4/perturbation/laura_ranked_fields.csv (field deletion: field_trained at m = 4)
+  experiments/sanity_D/m4/attributions/<target>/trained.npy, input.npy (field shares by perturbation.field_shares, identity entry excluded; not rankings.npz)
+
+Units: change |f(x) − f(x′)| in the trained model's prediction at the target, σ of the target variable.
+AOPC: the mean change over the finite k (single entries: k = 5, 50, 500, 5000, 50000, 500000; fields: k = 1, 2, 5, 10, 20, 50, 100); k = 0 and all are left out. Random: one AOPC per draw (3 draws); mean, min and max over them. The mean equals the AOPC of the draw-averaged curve.
+Correlation: the 166 single-field changes against the field shares of |trained IG| or |x| (input-only), absolute values; n/a when either side is constant.
+
+== temperature@925 (2020-08-27T12_21619_temperature@925, node 21619, 31.50°, -93.00°) ==
+
+AOPC (σ)                                         value      min        max
+  single entries, trained model IG               0.2635
+  single entries, at random (mean of 3 draws)    0.01686    0.003852   0.02693
+  single entries, input magnitude                0.009401
+  fields, trained model IG                       0.229
+  fields, at random (mean of 3 draws)            0.05917    0.03078    0.1078
+  fields, input magnitude                        0.09635
+
+Correlation                                      Pearson    Spearman
+  trained IG                                     +0.690     +0.702
+  input-only                                     +0.079     +0.105
+
+Change at all (σ): 0.3577
+
+== total_precipitation_6hr (2020-08-27T12_21619_total_precipitation_6hr, node 21619, 31.50°, -93.00°) ==
+
+AOPC (σ)                                         value      min        max
+  single entries, trained model IG               12.42
+  single entries, at random (mean of 3 draws)    1.99       1.473      2.364
+  single entries, input magnitude                3.345
+  fields, trained model IG                       7.633
+  fields, at random (mean of 3 draws)            5.268      4.26       5.991
+  fields, input magnitude                        3.601
+
+Correlation                                      Pearson    Spearman
+  trained IG                                     +0.574     +0.855
+  input-only                                     +0.174     +0.251
+
+Change at all (σ): 13.59
+
+IG: m = 4 steps, midpoint rule.

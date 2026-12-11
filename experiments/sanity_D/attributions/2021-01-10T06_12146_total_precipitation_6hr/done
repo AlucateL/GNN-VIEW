@@ -1,0 +1,21 @@
+{
+  "target_id": "2021-01-10T06_12146_total_precipitation_6hr",
+  "component": "total_precipitation_6hr",
+  "time": "2021-01-10T06",
+  "sets": [
+    "S2"
+  ],
+  "device": "mps",
+  "ig_steps": 16,
+  "ig_batch_size": 4,
+  "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "data_source": "gcs",
+  "data_zarr": "1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr",
+  "node": 12146,
+  "node_lat": -21.0,
+  "node_lon": 150.0,
+  "seconds_fetch": 3.026705625001341,
+  "seconds_ig_total": 85.82400849999976
+}

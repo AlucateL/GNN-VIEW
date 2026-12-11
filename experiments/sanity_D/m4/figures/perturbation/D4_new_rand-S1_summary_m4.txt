@@ -1,0 +1,70 @@
+D4_new paper summary: deletion test and faithfulness correlation, sets rand and S1.
+Written by sanity_d/sec_d4_new.py render_d4_new() (figure notebook); the same for both d4_log values. No pass or fail threshold is applied.
+config: experiments/sanity_D/config_m4.yaml
+inputs:
+  experiments/sanity_D/perturbation/per_target_curves.csv (single-entry deletion: random_entries, all; its trained_ig and random_ig rows are not read)
+  experiments/sanity_D/m4/perturbation/ranked_curves.csv (single-entry deletion: trained_ig at m = 4; all_check not read)
+  experiments/sanity_D/perturbation/input_curves.csv (single-entry deletion: input_entries, Step 7e (input-magnitude single-entry deletion, run_08_perturbation.py --input-entries); all_check not read)
+  experiments/sanity_D/perturbation/per_target_fields.csv (field deletion: field_random, field_input, field_all, single-field removal; its field_trained rows are not read)
+  experiments/sanity_D/m4/perturbation/ranked_fields.csv (field deletion: field_trained at m = 4)
+  experiments/sanity_D/perturbation/summary_fields.txt (run summary of the field computation)
+  experiments/sanity_D/m4/perturbation/summary_ranked.txt (run summary of the ranked-only computation)
+  experiments/sanity_D/m4/attributions/<target>/trained.npy, input.npy (field shares by perturbation.field_shares, identity entry excluded; not rankings.npz)
+  experiments/sanity_D/scan/random_targets_resolved.csv (set rand)
+  experiments/sanity_D/targets/high_error_S1.csv (set S1)
+
+Units: change |f(x) − f(x′)| in the trained model's prediction at the target, σ of the target variable.
+AOPC: per target, the mean change over the finite k (single entries: k = 5, 50, 500, 5000, 50000, 500000; fields: k = 1, 2, 5, 10, 20, 50, 100); k = 0 and all are left out. Random entries and random orders are averaged over their 3 draws per target and k first.
+Correlation: per target, the 166 single-field changes against the field shares of |trained IG| or |x| (input-only), absolute values; NaN when either side is constant.
+Paired tests: two-sided Wilcoxon signed-rank (scipy.stats.wilcoxon, zero_method='wilcox', method='auto'), paired by target id over the targets where both values are finite; zero differences are dropped by the test and counted as ties. 'trained > other' is strict.
+Bonferroni over the m = 6 tests of each set: p_adj = min(1, 6·p).
+
+== rand (n = 50) ==
+
+AOPC (σ)                                         median     p25        p75        mean
+  single entries, trained model IG               0.2616     0.156      0.451      0.3602
+  single entries, at random (mean of 3 draws)    0.0213     0.01338    0.06497    0.04562
+  single entries, input magnitude                0.019      0.008811   0.07728    0.05172
+  fields, trained model IG                       0.2544     0.1517     0.4703     0.3285
+  fields, at random (mean of 3 draws)            0.1085     0.051      0.1908     0.1495
+  fields, input magnitude                        0.1682     0.08312    0.2904     0.2162
+
+Correlation                                      median     p25        p75        > 0              n   NaN
+  Pearson, trained IG                            +0.591     +0.536     +0.681     50/50 (100.0 %)  50  0
+  Pearson, input-only                            +0.230     +0.185     +0.317     50/50 (100.0 %)  50  0
+  Spearman, trained IG                           +0.734     +0.698     +0.780     50/50 (100.0 %)  50  0
+  Spearman, input-only                           +0.387     +0.298     +0.475     50/50 (100.0 %)  50  0
+
+Paired tests (family m = 6)
+  AOPC single entries, trained − random: n 50, median difference 0.2339, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 1.07e-14
+  AOPC single entries, trained − input-only: n 50, median difference 0.2363, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 1.07e-14
+  AOPC fields, trained − random: n 50, median difference 0.1282, trained > other 48/50 (96.0 %), ties 0, p 4.49e-13, p_adj 2.70e-12
+  AOPC fields, trained − input-only: n 50, median difference 0.07538, trained > other 40/50 (80.0 %), ties 0, p 1.31e-07, p_adj 7.83e-07
+  Pearson ρ, trained − input-only: n 50, median difference +0.352, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 1.07e-14
+  Spearman ρ, trained − input-only: n 50, median difference +0.345, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 1.07e-14
+
+== S1 (n = 50) ==
+
+AOPC (σ)                                         median     p25        p75        mean
+  single entries, trained model IG               2.386      1.582      4.899      3.052
+  single entries, at random (mean of 3 draws)    0.2635     0.166      0.4072     0.3131
+  single entries, input magnitude                1.399      0.8        2.724      1.928
+  fields, trained model IG                       1.909      1.245      2.369      1.954
+  fields, at random (mean of 3 draws)            1.218      0.8607     1.538      1.332
+  fields, input magnitude                        1.449      0.8827     2.034      1.599
+
+Correlation                                      median     p25        p75        > 0              n   NaN
+  Pearson, trained IG                            +0.619     +0.519     +0.686     50/50 (100.0 %)  50  0
+  Pearson, input-only                            +0.093     -0.030     +0.237     31/50 (62.0 %)   50  0
+  Spearman, trained IG                           +0.734     +0.699     +0.768     50/50 (100.0 %)  50  0
+  Spearman, input-only                           +0.223     +0.153     +0.324     49/50 (98.0 %)   50  0
+
+Paired tests (family m = 6)
+  AOPC single entries, trained − random: n 50, median difference 1.887, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 1.07e-14
+  AOPC single entries, trained − input-only: n 50, median difference 0.9382, trained > other 41/50 (82.0 %), ties 0, p 6.71e-08, p_adj 4.03e-07
+  AOPC fields, trained − random: n 50, median difference 0.421, trained > other 35/50 (70.0 %), ties 0, p 3.29e-05, p_adj 1.97e-04
+  AOPC fields, trained − input-only: n 50, median difference 0.02477, trained > other 26/50 (52.0 %), ties 0, p 2.30e-01, p_adj 1.00e+00
+  Pearson ρ, trained − input-only: n 50, median difference +0.504, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 1.07e-14
+  Spearman ρ, trained − input-only: n 50, median difference +0.513, trained > other 50/50 (100.0 %), ties 0, p 1.78e-15, p_adj 1.07e-14
+
+IG: m = 4 steps, midpoint rule.

@@ -1,0 +1,23 @@
+{
+  "target_id": "2020-08-27T12_21619_total_precipitation_6hr",
+  "component": "total_precipitation_6hr",
+  "device": "mps",
+  "ig_steps": 16,
+  "ig_batch_size": 4,
+  "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "data_source": "local_zarr",
+  "data_path": "backend/data/era5_datasets/small_2020-08-27T00:00_for_10_steps.zarr",
+  "node": 21619,
+  "node_lat": 31.5,
+  "node_lon": -93.0,
+  "checks": {
+    "link1_max_abs_diff": 0.0,
+    "link1_rel_diff": 0.0,
+    "link1_top10_same": true,
+    "link2_max_abs_diff": 1.3113021850585938e-06,
+    "link2_rel_diff": 5.34324365783694e-07,
+    "link2_top10_same": true
+  }
+}

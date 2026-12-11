@@ -1,0 +1,57 @@
+{
+  "target_id": "2020-04-10T00_16012_10m_v_component_of_wind",
+  "component": "10m_v_component_of_wind",
+  "time": "2020-04-10T00",
+  "sets": [
+    "S2"
+  ],
+  "device": "mps",
+  "ig_steps": 4,
+  "ig_batch_size": 4,
+  "git_hash": "3fa23be406348e4343fde2a5979860c1cad9c472",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "source_root": "/Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D",
+  "inputs_from": "stored",
+  "data_source": "gcs",
+  "node": 16012,
+  "node_lat": -30.0,
+  "node_lon": -162.0,
+  "seconds_fetch": 0.08947770798113197,
+  "seconds_ig_total": 20.542806832992937,
+  "check": {
+    "has_reference": true,
+    "max_abs_diff": 4.172325134277344e-07,
+    "max_abs_ref": 0.7234582304954529,
+    "rel_diff": 5.767195614624455e-07,
+    "values_ok": true,
+    "top10_set_same": true,
+    "top10_rows": [
+      36,
+      78,
+      37,
+      9,
+      1,
+      8,
+      33,
+      38,
+      32,
+      7
+    ],
+    "top10_rows_ref": [
+      36,
+      78,
+      37,
+      9,
+      1,
+      8,
+      33,
+      38,
+      32,
+      7
+    ],
+    "swaps": [],
+    "top10_ok": true,
+    "passed": true
+  }
+}

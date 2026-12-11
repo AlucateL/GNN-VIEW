@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-05-23T06_14220_total_precipitation_6hr",
+  "component": "total_precipitation_6hr",
+  "node": 14220,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 5.732835625007283,
+  "seconds_load": 0.013936791976448148
+}

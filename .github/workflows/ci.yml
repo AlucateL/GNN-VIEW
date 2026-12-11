@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/nextjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: frontend/nextjs/yarn.lock
+      - run: yarn install --frozen-lockfile
+      - run: npx eslint . --max-warnings 5
+      - run: npx tsc --noEmit
+      - run: yarn build
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install test dependencies
+        run: |
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch numpy
+          pip install pytest ruff
+      - run: ruff check src
+      # Unit tests that need neither data nor a running server.
+      - run: pytest tests/test_bbox_torch.py tests/test_bsf_hierarchy_localize.py tests/test_state_columns.py

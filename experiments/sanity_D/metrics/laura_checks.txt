@@ -1,0 +1,80 @@
+Laura check links. device=mps, IG steps=16, batch=4, overall: PASS
+
+2020-08-27T12_21619_temperature@925  (node 21619, 31.50N -93.00E)
+  link 1: reference model (CPU) vs golden Fig. 3 snapshot: PASS
+    max|diff| = 0.000e+00, max|IG| ref = 0.665862, rel = 0.000e+00 (tol 1e-05) -> ok
+    top-10 rows, in order: same
+       1. temperature@925            t-6h    got temperature@925 t-6h
+       2. temperature@700            t-6h    got temperature@700 t-6h
+       3. specific_humidity@925      t-6h    got specific_humidity@925 t-6h
+       4. geopotential@850           t-6h    got geopotential@850 t-6h
+       5. 2m_temperature             t-6h    got 2m_temperature t-6h
+       6. geopotential@700           t-6h    got geopotential@700 t-6h
+       7. temperature@925            t-12h   got temperature@925 t-12h
+       8. specific_humidity@1000     t-6h    got specific_humidity@1000 t-6h
+       9. temperature@600            t-6h    got temperature@600 t-6h
+      10. temperature@500            t-6h    got temperature@500 t-6h
+    shares vs golden ranking (information only, percentage points):
+      temperature@925            t-6h   golden  15.361  got  15.361  diff -0.0000
+      temperature@700            t-6h   golden   3.591  got   3.591  diff -0.0000
+      specific_humidity@925      t-6h   golden   3.510  got   3.510  diff +0.0000
+      geopotential@850           t-6h   golden   3.040  got   3.040  diff +0.0000
+      2m_temperature             t-6h   golden   2.713  got   2.713  diff +0.0000
+      geopotential@700           t-6h   golden   2.652  got   2.652  diff +0.0000
+      temperature@925            t-12h  golden   2.422  got   2.422  diff +0.0000
+      specific_humidity@1000     t-6h   golden   2.403  got   2.403  diff +0.0000
+      temperature@600            t-6h   golden   2.296  got   2.296  diff +0.0000
+      temperature@500            t-6h   golden   2.227  got   2.227  diff -0.0000
+  link 2: re-export (mps) vs link 1: PASS
+    max|diff| = 9.313e-08, max|IG| ref = 0.665862, rel = 1.399e-07 (tol 1e-03) -> ok
+    top-10 rows, in order: same
+       1. temperature@925            t-6h    got temperature@925 t-6h
+       2. temperature@700            t-6h    got temperature@700 t-6h
+       3. specific_humidity@925      t-6h    got specific_humidity@925 t-6h
+       4. geopotential@850           t-6h    got geopotential@850 t-6h
+       5. 2m_temperature             t-6h    got 2m_temperature t-6h
+       6. geopotential@700           t-6h    got geopotential@700 t-6h
+       7. temperature@925            t-12h   got temperature@925 t-12h
+       8. specific_humidity@1000     t-6h    got specific_humidity@1000 t-6h
+       9. temperature@600            t-6h    got temperature@600 t-6h
+      10. temperature@500            t-6h    got temperature@500 t-6h
+
+2020-08-27T12_21619_total_precipitation_6hr  (node 21619, 31.50N -93.00E)
+  link 1: reference model (CPU) vs golden Fig. 3 snapshot: PASS
+    max|diff| = 0.000e+00, max|IG| ref = 2.45413, rel = 0.000e+00 (tol 1e-05) -> ok
+    top-10 rows, in order: same
+       1. geopotential@700           t-6h    got geopotential@700 t-6h
+       2. geopotential@600           t-6h    got geopotential@600 t-6h
+       3. temperature@400            t-6h    got temperature@400 t-6h
+       4. temperature@500            t-6h    got temperature@500 t-6h
+       5. geopotential@500           t-6h    got geopotential@500 t-6h
+       6. temperature@850            t-6h    got temperature@850 t-6h
+       7. geopotential@100           t-6h    got geopotential@100 t-6h
+       8. specific_humidity@850      t-6h    got specific_humidity@850 t-6h
+       9. specific_humidity@700      t-6h    got specific_humidity@700 t-6h
+      10. geopotential@400           t-6h    got geopotential@400 t-6h
+    shares vs golden ranking (information only, percentage points):
+      geopotential@700           t-6h   golden   4.311  got   4.311  diff -0.0000
+      geopotential@600           t-6h   golden   3.479  got   3.479  diff +0.0000
+      temperature@400            t-6h   golden   3.001  got   3.001  diff -0.0000
+      temperature@500            t-6h   golden   2.922  got   2.922  diff +0.0000
+      geopotential@500           t-6h   golden   2.875  got   2.875  diff -0.0000
+      temperature@850            t-6h   golden   2.817  got   2.817  diff -0.0000
+      geopotential@100           t-6h   golden   2.624  got   2.624  diff -0.0000
+      specific_humidity@850      t-6h   golden   2.587  got   2.587  diff -0.0000
+      specific_humidity@700      t-6h   golden   2.140  got   2.140  diff +0.0000
+      geopotential@400           t-6h   golden   2.060  got   2.060  diff -0.0000
+  link 2: re-export (mps) vs link 1: PASS
+    max|diff| = 1.311e-06, max|IG| ref = 2.45413, rel = 5.343e-07 (tol 1e-03) -> ok
+    top-10 rows, in order: same
+       1. geopotential@700           t-6h    got geopotential@700 t-6h
+       2. geopotential@600           t-6h    got geopotential@600 t-6h
+       3. temperature@400            t-6h    got temperature@400 t-6h
+       4. temperature@500            t-6h    got temperature@500 t-6h
+       5. geopotential@500           t-6h    got geopotential@500 t-6h
+       6. temperature@850            t-6h    got temperature@850 t-6h
+       7. geopotential@100           t-6h    got geopotential@100 t-6h
+       8. specific_humidity@850      t-6h    got specific_humidity@850 t-6h
+       9. specific_humidity@700      t-6h    got specific_humidity@700 t-6h
+      10. geopotential@400           t-6h    got geopotential@400 t-6h
+

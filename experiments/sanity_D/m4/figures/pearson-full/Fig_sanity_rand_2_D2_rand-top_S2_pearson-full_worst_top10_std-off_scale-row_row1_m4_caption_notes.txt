@@ -1,0 +1,35 @@
+Metric in use: ρ = Pearson (full); τ = Kendall τ between 166-row rankings (full). Sets: row 1: random set, 50 targets with metrics; row 2: high-error set S2, 50 targets with metrics. The y-labels name the metric only; the mode is the one given here.
+
+Both rows: one dot per target, its mean over the 5 seeds (T–R, R–X) or the 10 seed pairs (R–R); T–X is a single value per target. Box plot over the dots (median, quartiles, whiskers at 1.5 IQR).
+
+All similarity metrics compare absolute values: a map and its sign-flipped copy count as identical.
+
+τ against the input X: inputs are normalized per feature, so every row's share of |X| is roughly equal and X's ranking is close to flat (especially in full mode). τ against X can sit near 0 for reasons unrelated to the attribution and should not be over-read.
+
+Device: mps (from the metrics CSV).
+
+All four panels share one y-axis range, the same in both rows.
+
+The metric y-axis is extended below −0.2 to -0.3 (shared by both rows) so that no value or error bar of the high-error set S2 is clipped.
+
+Brackets: two-sided Wilcoxon signed-rank test (scipy.stats.wilcoxon, default settings) of T–R vs R–R and of T–X vs R–X, paired by target id on the per-target values drawn as dots (each target's mean over seeds or pairs; T–X as is). Pairs with a missing value are left out; n is the number of pairs kept. Bonferroni correction ×2 per panel, p_adj = min(1, 2p); the family is the 2 tests of one panel (one metric on one set). Labels on p_adj: ns > 0.05, * ≤ 0.05, ** ≤ 0.01, *** ≤ 0.001, **** ≤ 0.0001.
+
+Row 1 (random set), ρ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.250, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+Row 1 (random set), ρ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.006, T–X > R–X in 49/50 (98%) of targets, p_adj = 7.1e-15 (****).
+
+Row 1 (random set), τ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.157, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+Row 1 (random set), τ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.254, T–X > R–X in 50/50 (100%) of targets, p_adj = 3.6e-15 (****).
+
+Row 2 (high-error set S2), ρ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.235, T–R > R–R in 1/50 (2%) of targets, p_adj = 7.1e-15 (****).
+
+Row 2 (high-error set S2), ρ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.007, T–X > R–X in 42/50 (84%) of targets, p_adj = 1e-06 (****).
+
+Row 2 (high-error set S2), τ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.250, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+Row 2 (high-error set S2), τ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.302, T–X > R–X in 50/50 (100%) of targets, p_adj = 3.6e-15 (****).
+
+Significance is not size: with n ≈ 50 targets a very small paired difference can be significant while being negligible. The median paired ρ difference T–X − R–X is +0.006 in row 1 (random set, n = 50, p_adj = 7.1e-15, ****) and +0.007 in row 2 (high-error set S2, n = 50, p_adj = 1e-06, ****); a difference of that size is negligible on the ρ scale whatever its p-value.
+
+IG: m = 4 steps, midpoint rule.

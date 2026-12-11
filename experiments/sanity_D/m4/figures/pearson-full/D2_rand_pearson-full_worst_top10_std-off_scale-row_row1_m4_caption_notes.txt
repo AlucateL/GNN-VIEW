@@ -1,0 +1,11 @@
+Metric in use: ρ = Pearson (full); τ = Kendall τ between 166-row rankings (full). Set: random set, 50 targets with metrics. Row 1 y-labels name the metric only; the mode is the one given here.
+
+Row 1: one dot per target, its mean over the 5 seeds (T–R, R–X) or the 10 seed pairs (R–R); T–X is a single value per target. Box plot over the dots (median, quartiles, whiskers at 1.5 IQR).
+
+All similarity metrics compare absolute values: a map and its sign-flipped copy count as identical.
+
+τ against the input X: inputs are normalized per feature, so every row's share of |X| is roughly equal and X's ranking is close to flat (especially in full mode). τ against X can sit near 0 for reasons unrelated to the attribution and should not be over-read.
+
+Device: mps (from the metrics CSV).
+
+IG: m = 4 steps, midpoint rule.

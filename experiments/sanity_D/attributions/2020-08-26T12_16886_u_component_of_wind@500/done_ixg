@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-08-26T12_16886_u_component_of_wind@500",
+  "component": "u_component_of_wind@500",
+  "node": 16886,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 5.965338000038173,
+  "seconds_load": 0.02022641699295491
+}

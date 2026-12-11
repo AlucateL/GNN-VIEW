@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-01-07T18_25753_vertical_velocity@50",
+  "component": "vertical_velocity@50",
+  "node": 25753,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 5.781328124983702,
+  "seconds_load": 0.009558332967571914
+}

@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-06-23T00_19696_geopotential@850",
+  "component": "geopotential@850",
+  "node": 19696,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 5.040023792011198,
+  "seconds_load": 0.020566499966662377
+}

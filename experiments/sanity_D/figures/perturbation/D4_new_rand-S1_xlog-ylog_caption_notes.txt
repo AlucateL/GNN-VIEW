@@ -1,0 +1,33 @@
+Deletion test (Bommer et al. 2024; Wickstrøm et al. 2024) and faithfulness correlation (Bhatt et al. 2020; Bommer et al. 2024). Every number is the change |f(x) − f(x′)| in the trained model's prediction at the target, in normalized units (σ of the target variable). 'Remove' = set to the baseline, 0 in normalized space, i.e. the per-feature training mean (the IG baseline); forcing and static features are never touched.
+
+The target's own component at the target node at t−6h (the identity entry) is never removed, in any condition; when its field is removed, it keeps its value. 'All' removes every other entry.
+
+Column 1, deletion of single entries: the top-k input entries by |trained IG| against k random entries (3 draws, averaged per target before the median); D4's data. Column 2, deletion of whole fields: a field is one row of the 166-row ranking (one component at one input step, all nodes); fields removed cumulatively in the order of the trained IG field shares, of the input magnitude shares (|x|), or at random (3 orders, averaged per target before the median). Line: median over the panel's targets; band: 25th to 75th percentile.
+
+At k = all every condition removes the same set, so the curves meet there by construction. The meeting is not a result.
+
+The x-axes are logarithmic.
+
+The key below each row names the conditions (top-k removed, ranked by trained model IG, by input magnitude, or at random), then two style entries: every curve is a median over the panel's targets (the line style only tells the conditions apart), and its band is the 25th to 75th percentile over targets. Each curve panel's legend gives, in the key's order, per condition, the median over the panel's targets of each target's AOPC, the mean change over the finite k (single entries: k = 5 … 500,000; fields: k = 1 … 100; k = 0 and 'all' left out). With log-spaced k this is the area under the curve as drawn on the log x-axis. The spread, the paired differences and the Wilcoxon tests are in the summary file D4_new_rand-S1_summary.txt.
+
+Column 3, faithfulness correlation: each of the 166 fields is removed alone, and the 166 changes are correlated (Pearson ρ, one dot per target, box over the dots) with the field shares of |trained IG| or of |x| (input-only control). Absolute values on both sides, unlike Bhatt et al. 2020, who use signed attributions and signed changes: the paper reads the absolute ranking.
+
+Column 3, bracket: two-sided Wilcoxon signed-rank test of the Pearson ρ of trained IG against that of the input-only control, paired by target (targets where both are finite), Bonferroni-corrected over the m = 5 paired tests of each set in the summary file (the same test and p_adj as there): rand: n 50, p 1.78e-15, p_adj 8.88e-15 (****); S1: n 50, p 1.78e-15, p_adj 8.88e-15 (****). Stars: ns > 0.05, * ≤ 0.05, ** ≤ 0.01, *** ≤ 0.001, **** ≤ 0.0001; n/a when p is undefined.
+
+The field shares in columns 2–3 exclude the identity entry and are renormalised over the rest, so they can differ from those in Fig. 3, strongly for a target whose own row is dominated by the identity entry.
+
+The input-only correlation is a weak contrast: input magnitude is not an explanation of the model. It is positive, but well below that of trained IG in every set.
+
+Targets without a correlation (all 166 changes equal, or constant shares), left out of column 3: rand: 0 trained, 0 input-only of 50; S1: 0 trained, 0 input-only of 50.
+
+Each panel has its own y-axis: the panels are read for the trend of each condition, not compared in absolute size.
+
+Removing a whole field sets it to its mean everywhere, an input even further from the training distribution than single entries (Hooker et al. 2019); zeroing single entries is already out of distribution, the standard objection to deletion tests.
+
+Targets whose single-entry change at k = all is < 0.01σ (kept, not excluded), counted from the 'all' rows of per_target_curves.csv: rand: 2 of 50; S1: 0 of 50.
+
+The change measures the prediction, not its error against the truth: removing important inputs can lower the error by chance.
+
+Targets: rand: 50; S1: 50, every member of the set. Set: S1. Device: mps (from the curves files). y-axis of columns 1–2: log scale; column 3 linear, [−1, 1].
+
+IG: m = 16 steps, midpoint rule.

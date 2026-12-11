@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-09-17T00_25863_10m_v_component_of_wind",
+  "component": "10m_v_component_of_wind",
+  "node": 25863,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 11.79057075001765,
+  "seconds_load": 0.009498083032667637
+}

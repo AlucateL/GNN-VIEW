@@ -1,0 +1,21 @@
+Targets per row: row 1 rand: n = 50 of 50 listed targets; row 2 S2: n = 50 of 50 listed targets. Titles give the n drawn.
+
+The sanity checks in this run use m = 4; Fig. 3 uses m = 4 (rebuilt 2026-10-10); the consistency check against the D tensors used m = 16.
+
+Completeness gap = |Σ IG_m − Δf| / |Δf| (%), Δf = f(x) − f(baseline) at the target, summed over every state entry, identity entry included: the standard convention of Sundararajan et al. (2017), who suggest checking per input that it is within ≈ 5 %. It is the error of the m-step midpoint sum; the exact integral is complete.
+
+Every panel: median over the row's targets (line) and 25th–75th percentile (band, numpy's linear interpolation).
+
+Columns 1–2: each point compares IG at two consecutive m of the list ((1, 2), (2, 4), (4, 8), (8, 16), (16, 32), (32, 64), (64, 128)) and is drawn at the smaller m: the point at m says how much the attribution at m changes when m is doubled (at the dashed line: m = 4 vs 8). ρ = Pearson (full) between the two IG tensors, on absolute values, identity entry excluded. τ = Kendall τ between their 166-row rankings (full), identity entry kept. All similarity metrics compare absolute values: a map and its sign-flipped copy count as identical.
+
+Column 3: the completeness gap at every m, on a log₂ x-axis and a linear y-axis, from 0 to the largest median or 75th percentile drawn, capped at 75 % (here 75 %), with a small margin; one y-range for both rows. Cut at the top: rand m = 1: 75th percentile 77 %; S2 m = 1: 75th percentile 109 %. Dotted dark-red horizontal line and bold dark-red y tick (legend "5 % gap"): a gap of 5 %, the tolerance Sundararajan et al. (2017) suggest checking. Bold value, joined by a thin line to its point: the median gap at m = 4. Gaps that are NaN (|Δf| < 0.01σ) are left out of the statistics; gaps of exactly 0 are kept. NaN and zero counts: rand: none; S2: none.
+
+Column 3, dashed black line: a reference slope ∝ 1/m² (the expected shape for a smooth model; a straight line only on the log axis), not data; one per row, drawn over its fit range only; rand: 1/m² guide: slope fixed at −2, height fitted in log space (relative error) on the median gaps at m = 16, 32, 64, 128; measured exponent p = 2.08 [1.87, 2.29]; S2: 1/m² guide: slope fixed at −2, height fitted in log space (relative error) on the median gaps at m = 16, 32, 64, 128; measured exponent p = 2.33 [1.96, 2.70].
+
+Median completeness gap (25th–75th percentile): rand: m = 4: 2.3 % (0.56 %–7.9 %, n = 50); S2: m = 4: 4.0 % (1.9 %–9.0 %, n = 50).
+
+Dashed vertical line: m = 4 (labelled GNN-VIEW: the m the sanity checks in this run use).
+
+Columns 1–2: the bold y tick, joined to its point by a thin dotted line, is the median at m = 4 (m = 4 vs 8); regular ticks too close to it are left out.
+
+Columns 1–2: linear y-axes, from the lowest drawn value rounded down to 0.1, to 1 (ρ from 0.8, τ from 0.8), with a small margin so points at the limits are not cut; all ρ panels share one range, all τ panels another. Values above 0.999 look flat here; the _ylog1m file shows the remaining change. Column 3 is on a log axis in _ylin and _ylog1m. NaN values left out, per panel: rand ρ: 0; rand τ: 0; S2 ρ: 0; S2 τ: 0.

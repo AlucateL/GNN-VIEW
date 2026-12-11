@@ -1,0 +1,42 @@
+Target sets in the file names (D2_rand, D2_top_<set>, D3_t_<set>, D4_<set>)
+=========================================================================
+
+A target is one (prediction time, grid node, predicted component) of the trained
+GraphCast model on the test set (1,503 six-hourly timesteps). Targets on nodes with
+|lat| > 85.05° are never picked.
+
+rand   50 random targets: 25 on land, 25 on ocean (land-sea mask threshold 0.5).
+       Each has a uniform timestep and a uniform component out of the 83. A precipitation
+       target must be raining (truth > 1e-4 m in 6 h); otherwise its node is redrawn
+       among the rainy nodes of the same land/ocean class.
+       In D2_rand, and in the left panel of D4 and the first block of D3_t.
+
+S1-S4  50 high-error targets each, picked from one candidate table. The candidate table
+       has one candidate per (timestep, variable family): that family's largest
+       normalized absolute error |pred - truth| among the selectable nodes. A family is
+       the variable with its pressure level ignored (11 families). Candidates are sorted
+       by error and picked greedily, under the set's rules, until there are 50:
+
+       set   at most 10 per family   skip if same family within 24 h and 1,000 km
+                                      of an earlier (higher-error) pick
+       S1    no                       no
+       S2    yes                      no
+       S3    yes                      yes
+       S4    no                       yes
+
+       S1 = the 50 largest errors as they are. In practice 48 vertical_velocity and
+            2 specific_humidity, so S1 figures are a vertical-velocity set.
+       S2 = the default. The family cap spreads the targets over 6 families:
+            vertical_velocity 10, specific_humidity 10, total_precipitation_6hr 10,
+            v_component_of_wind 10, 10m_v_component_of_wind 9, u_component_of_wind 1.
+       S1 and S2 share 12 targets.
+       S3, S4 = defined but not computed (only S1 and S2 are active), so no figure
+            or table uses them.
+
+Selection log: ../targets/selection_log.txt. Target lists: ../targets/high_error_S{1,2}.csv,
+../targets/random_targets.csv. Full definitions: design_docs/design/
+neurips_review_D_XAI_sanity_checks/neurips_review_D_XAI_sanity_checks.md, Step 3b-3c.
+
+Folders: <corr>-<mode>/ holds D1 and D2 rendered with that similarity metric (e.g.
+pearson-full = Pearson over the full tensor, the default). perturbation/ holds D4, which
+does not depend on the metric. The D3_t tables are in ../tables/<corr>-<mode>/.

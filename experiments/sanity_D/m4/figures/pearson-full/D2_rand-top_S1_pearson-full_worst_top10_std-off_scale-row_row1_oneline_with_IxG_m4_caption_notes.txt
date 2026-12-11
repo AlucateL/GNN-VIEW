@@ -1,0 +1,57 @@
+Layout: row 1 (a)–(d) Integrated Gradients (IG) at m = 4, row 2 (e)–(h) Input × Gradient (IxG); in each row the first two panels are the random set and the last two the high-error set S1.
+
+Metric in use: ρ = Pearson (full); τ = Kendall τ between 166-row rankings (full). Sets: random set, 50 targets with metrics; high-error set S1, 50 targets with metrics. The y-labels name the metric only; the mode is the one given here. For IxG, T and R_s are the IxG tensors of the trained and random models and τ uses the IxG rankings; X is the same input tensor.
+
+Every panel: one dot per target, its mean over the 5 seeds (T–R, R–X) or the 10 seed pairs (R–R); T–X is a single value per target. Box plot over the dots (median, quartiles, whiskers at 1.5 IQR).
+
+All similarity metrics compare absolute values: a map and its sign-flipped copy count as identical.
+
+τ against the input X: inputs are normalized per feature, so every row's share of |X| is roughly equal and X's ranking is close to flat (especially in full mode). τ against X can sit near 0 for reasons unrelated to the attribution and should not be over-read.
+
+IxG (Input × Gradient) = X ⊙ ∂f/∂x: the gradient of the model's output at the target, evaluated at the real input x, times x minus the baseline (zero in normalized space, as for IG, so x − baseline = X). One gradient at x per model; it is not IG with one step, which the midpoint rule would evaluate at x/2.
+
+Device: mps (from the metrics CSVs).
+
+All eight panels share one y-axis range, the same for both methods, so the IG and IxG rows compare directly. Rule: the lower limit is −0.2, unless a drawn value (dot, or error-bar bottom) over both rows and both sets is lower, then that value rounded down to 0.1 (here -0.4); above 1 the axis grows by the bracket band. Row 1 can therefore reach lower than in the _oneline file.
+
+The metric y-axis is extended below −0.2 to -0.4 so that no value or error bar of IG, high-error set S1 or IxG, high-error set S1 is clipped.
+
+Brackets: two-sided Wilcoxon signed-rank test (scipy.stats.wilcoxon, default settings) of T–R vs R–R and of T–X vs R–X, paired by target id on the per-target values drawn as dots (each target's mean over seeds or pairs; T–X as is). Pairs with a missing value are left out; n is the number of pairs kept. Bonferroni correction ×2 per panel, p_adj = min(1, 2p); the family is the 2 tests of one panel (one metric on one set). Labels on p_adj: ns > 0.05, * ≤ 0.05, ** ≤ 0.01, *** ≤ 0.001, **** ≤ 0.0001.
+
+IG (a), random set, ρ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.250, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+IG (a), random set, ρ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.006, T–X > R–X in 49/50 (98%) of targets, p_adj = 7.1e-15 (****).
+
+IG (b), random set, τ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.157, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+IG (b), random set, τ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.254, T–X > R–X in 50/50 (100%) of targets, p_adj = 3.6e-15 (****).
+
+IG (c), high-error set S1, ρ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.176, T–R > R–R in 1/50 (2%) of targets, p_adj = 7.1e-15 (****).
+
+IG (c), high-error set S1, ρ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.004, T–X > R–X in 43/50 (86%) of targets, p_adj = 1.6e-07 (****).
+
+IG (d), high-error set S1, τ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.205, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+IG (d), high-error set S1, τ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.274, T–X > R–X in 50/50 (100%) of targets, p_adj = 3.6e-15 (****).
+
+IxG (e), random set, ρ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.238, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+IxG (e), random set, ρ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.006, T–X > R–X in 49/50 (98%) of targets, p_adj = 1.1e-14 (****).
+
+IxG (f), random set, τ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.153, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+IxG (f), random set, τ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.266, T–X > R–X in 50/50 (100%) of targets, p_adj = 3.6e-15 (****).
+
+IxG (g), high-error set S1, ρ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.152, T–R > R–R in 4/50 (8%) of targets, p_adj = 8.4e-12 (****).
+
+IxG (g), high-error set S1, ρ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.005, T–X > R–X in 39/50 (78%) of targets, p_adj = 6e-06 (****).
+
+IxG (h), high-error set S1, τ, T–R vs R–R: n = 50, median paired difference (T–R − R–R) −0.234, T–R > R–R in 0/50 (0%) of targets, p_adj = 3.6e-15 (****).
+
+IxG (h), high-error set S1, τ, T–X vs R–X: n = 50, median paired difference (T–X − R–X) +0.313, T–X > R–X in 50/50 (100%) of targets, p_adj = 3.6e-15 (****).
+
+Significance is not size: with n ≈ 50 targets a very small paired difference can be significant while being negligible. The median paired ρ difference T–X − R–X is +0.006 in (a) (IG, random set, n = 50, p_adj = 7.1e-15, ****), +0.004 in (c) (IG, high-error set S1, n = 50, p_adj = 1.6e-07, ****), +0.006 in (e) (IxG, random set, n = 50, p_adj = 1.1e-14, ****) and +0.005 in (g) (IxG, high-error set S1, n = 50, p_adj = 6e-06, ****); a difference of that size is negligible on the ρ scale whatever its p-value.
+
+IG: m = 4 steps, midpoint rule.
+
+IxG: one gradient at x.

@@ -1,0 +1,165 @@
+global:
+  certManagerClusterIssuer: letsencrypt-prod
+
+components:
+  frontend:
+    enabled: true
+    name: frontend
+
+    image:
+      repository: null
+      tag: latest
+
+    port: 3000
+    health: "/"
+
+    readinessProbe: |
+      httpGet:
+        path: {{ .Component.health }}
+        port: {{ include "ivia.firstPort" . }}
+      initialDelaySeconds: 10
+      timeoutSeconds: 5
+      periodSeconds: 10
+      failureThreshold: 3
+      successThreshold: 1
+
+    livenessProbe: |
+      httpGet:
+        path: {{ .Component.health }}
+        port: {{ include "ivia.firstPort" . }}
+      initialDelaySeconds: 10
+      timeoutSeconds: 5
+      periodSeconds: 10
+      failureThreshold: 5
+      successThreshold: 1
+
+    # Map form required when CI sets keys via --set components.frontend.extraEnv.*.
+    extraEnv: {}
+
+    ingress:
+      enabled: true
+      url: null
+
+  backend:
+    enabled: true
+    name: backend
+
+    image:
+      repository: null
+      tag: latest
+
+    port: 8080
+    health: "/health"
+    # RWO PVC + ivia.ch/vram: the replacement cannot attach the volume or
+    # reserve VRAM while the old pod is still running.
+    updateStrategy: Recreate
+
+    # Chart keys (not a nested resources: block).
+    # Do not set gpu: true — that emits nvidia.com/gpu: 1 (exclusive card). This
+    # cluster shares GPUs via ivia.ch/vram; requesting both left the pod Pending.
+    # vram alone still sets gpuEnabled: nvidia runtime + GPU taint toleration.
+    requests:
+      cpu: 500m
+      memory: 4Gi
+      # 20 GiB, not 16: a single ocean attribution peaks at ~17.2 GiB (measured -- the forward
+      # pass retains every layer's activations for the backward, and the ocean graph has 3.4M
+      # edges). Agreed with Matthias, who confirmed the full card is available for this
+      # deployment. VRAM_LIMIT_MIB below must match: the chart value is the cluster-side
+      # reservation, the env var is what actually binds the process.
+      vram: "20480"
+    limits:
+      cpu: "4"
+      memory: 32Gi
+
+    # Default GPU affinity requires ivia.ch/nodetype=gpu and excludes build.
+    # Overwrite so only control-plane is excluded.
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: node-role.kubernetes.io/control-plane
+                  operator: DoesNotExist
+
+    # Startup probe owns boot (image pull is done; this covers PVC seed + model load).
+    # Liveness/readiness are ignored until it succeeds — do not set initialDelaySeconds.
+    readinessProbe: |
+      httpGet:
+        path: {{ .Component.health }}
+        port: {{ include "ivia.firstPort" . }}
+      timeoutSeconds: 5
+      periodSeconds: 10
+      failureThreshold: 3
+      successThreshold: 1
+
+    livenessProbe: |
+      httpGet:
+        path: {{ .Component.health }}
+        port: {{ include "ivia.firstPort" . }}
+      timeoutSeconds: 30
+      periodSeconds: 30
+      failureThreshold: 5
+      successThreshold: 1
+
+    startupProbe: |
+      httpGet:
+        path: {{ .Component.health }}
+        port: {{ include "ivia.firstPort" . }}
+      timeoutSeconds: 5
+      periodSeconds: 10
+      # 25 min: the first boot on an empty PVC downloads the 2.2 GB data bundle before the
+      # server starts (fetch_data.py). Stays under HELM_TIMEOUT (30m) so --atomic rolls back
+      # only after the probe has given up.
+      failureThreshold: 150
+      successThreshold: 1
+
+    pvcs:
+      - name: data-neurip
+        existingClaim: false
+        mountPath: /usr/data
+        storageClassName: longhorn
+        storage: 30Gi
+        accessMode: ReadWriteOnce
+        keep: true
+
+    extraEnv:
+      # v4 dropped app.gpu.devices: all. Without nvidia.com/gpu the device
+      # plugin injects nothing; the NVIDIA runtime needs this to expose cards.
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      # Attribution allocates and frees a full activation set per step, which fragments the
+      # caching allocator: an IG pass failed a 2.16 GiB allocation while holding 3.45 GiB
+      # reserved-but-unallocated, inside the 16 GiB cap. Expandable segments let the allocator
+      # grow existing blocks instead of stranding them. Must be set in the environment --
+      # torch reads it when CUDA is first initialised.
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+      # Enforces the reservation above via set_per_process_memory_fraction at startup. Set
+      # explicitly rather than relying on the code default, so the two cannot drift apart.
+      VRAM_LIMIT_MIB: "20480"
+      # Data bundle for /usr/data (models, ERA5/ocean zarrs, graphs), fetched at startup by
+      # backend/src/fetch_data.py when the PVC does not hold this version yet. To publish new
+      # data: upload a new tarball, put its public-share download link and sha256 here.
+      DATA_BUNDLE_URL: "https://cloud.inf.ethz.ch/s/qHgPNXGSzDpJwTT/download"
+      DATA_BUNDLE_SHA256: "066395f08d051f8c18be678f858682d3e572ecfe39606e7abdef35154b79767a"
+
+    extraEnvFrom: |
+      - secretRef:
+          name: {{ .Release.Name }}-pg-app
+
+    ingress:
+      enabled: true
+      url: null
+
+  workers: []
+
+infrastructure:
+  postgres:
+    enabled: true
+    instances: 1
+    version: "18"
+    database: app
+    username: app
+    password: null
+    storage:
+      size: 20Gi
+      storageClass: longhorn

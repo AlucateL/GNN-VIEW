@@ -1,0 +1,57 @@
+{
+  "target_id": "2020-11-11T18_10084_temperature@925",
+  "component": "temperature@925",
+  "time": "2020-11-11T18",
+  "sets": [
+    "rand"
+  ],
+  "device": "mps",
+  "ig_steps": 4,
+  "ig_batch_size": 4,
+  "git_hash": "3fa23be406348e4343fde2a5979860c1cad9c472",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "source_root": "/Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D",
+  "inputs_from": "stored",
+  "data_source": "gcs",
+  "node": 10084,
+  "node_lat": -28.5,
+  "node_lon": 124.5,
+  "seconds_fetch": 0.07601625000825152,
+  "seconds_ig_total": 27.016244457976427,
+  "check": {
+    "has_reference": true,
+    "max_abs_diff": 5.960464477539063e-08,
+    "max_abs_ref": 0.8099181652069092,
+    "rel_diff": 7.359341639184431e-08,
+    "values_ok": true,
+    "top10_set_same": true,
+    "top10_rows": [
+      37,
+      9,
+      10,
+      8,
+      92,
+      36,
+      7,
+      35,
+      0,
+      1
+    ],
+    "top10_rows_ref": [
+      37,
+      9,
+      10,
+      8,
+      92,
+      36,
+      7,
+      35,
+      0,
+      1
+    ],
+    "swaps": [],
+    "top10_ok": true,
+    "passed": true
+  }
+}

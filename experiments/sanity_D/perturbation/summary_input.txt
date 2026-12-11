@@ -1,0 +1,14 @@
+Run log of the input ranked-only deletion computation (Step 7d), not a paper summary. Only the attribution-ranked conditions are computed; the reference conditions are read from the D4 / D4_new files.
+config: /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/config.yaml
+curves: /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/perturbation/input_curves.csv (966 rows, 138 targets, 7 rows per target: input_entries at each finite k + all_check)
+fields: none (entries only)
+ks: [5, 50, 500, 5000, 50000, 500000, 'all']  batch: 4
+devices in the files: mps
+
+'all' check, all_check vs the 'all' row of /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/perturbation/per_target_curves.csv, tolerance 0.001 (normalized units, absolute):
+  this run: largest |difference| 1.14e-05 at 2020-03-26T18_25997_vertical_velocity@50 (138 target(s) checked)
+  targets written in earlier runs passed the check when they were written (the run fails otherwise)
+
+this run: device mps, 138 target(s) computed, 0 already present, total 547.5 s
+mean seconds per computed target: 4.0
+skipped as not done: 0

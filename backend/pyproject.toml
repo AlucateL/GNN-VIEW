@@ -1,0 +1,25 @@
+[project]
+name = "gnn-view-backend"
+version = "1.0.0"
+description = "FastAPI backend of GNN-VIEW: graph serving, structural metrics, inference and attribution"
+requires-python = ">=3.11"
+
+# Runtime dependencies are pinned in requirements.txt, which is what the Dockerfile installs.
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+extend-exclude = ["neural-lam", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+# E501: long explanatory comments are kept verbatim. E402: tests and offline entry points
+# set environment variables before importing the services.
+ignore = ["E501", "E402", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/services/inference.py" = ["F401"]   # re-exports for scripts, notebooks and experiments

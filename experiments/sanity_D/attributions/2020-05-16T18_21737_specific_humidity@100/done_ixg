@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-05-16T18_21737_specific_humidity@100",
+  "component": "specific_humidity@100",
+  "node": 21737,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 5.909209750010632,
+  "seconds_load": 0.013761250011157244
+}

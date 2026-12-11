@@ -1,0 +1,29 @@
+Deletion test (Bommer et al. 2024; Wickstrøm et al. 2024): the top-k input entries under a ranking are removed and the trained model is run again. Legend: the ranking the top k are selected from.
+
+Change |f(x) − f(x′)| in the trained model's prediction at the target, in normalized units (σ of the target variable), after setting the top-k input entries under a ranking to the baseline (0 in normalized space, the per-feature training mean). Row 1 line: median over the panel's targets; band: 25th to 75th percentile. Conditions: trained IG (top-k by |T|), random-model IG (top-k by |R_0|, seed 0), random entries (k entries drawn uniformly; the 3 draws are averaged per target before the median). The target's own component at the target node at t−6h is never removed, in any condition; 'all' removes every other entry.
+
+At k = all the three conditions remove the same set, computed once per target, so the curves meet there by construction. The meeting is not a result.
+
+At k = 0 nothing is removed, so the change is 0 by definition: the point is drawn, not computed.
+
+The x-axis is logarithmic; k = 0 cannot sit on a log axis and is drawn separately, left of the axis break.
+
+Targets whose change at k = all is < 0.01σ (kept, not excluded): rand: 2 of 50; S2: 0 of 50 (from summary.txt, checked against the curves file).
+
+The two panels have independent y-axes: each is read for the trend of each condition, not compared with the other in absolute size.
+
+Row 2 y-label: Δ is the change in the trained model's prediction; the subscript names the IG ranking (trained-model IG or random-model IG) whose top k entries were removed. The trained model is run in both cases.
+
+Row 2: per k, the share of the panel's targets whose trained-IG change is strictly larger than the random-model IG (seed 0) change of the same target, in percent; a tie counts as not larger. Dashed line: 50 %, no difference. k = 0 and 'all' are left out: there every condition removes the same set.
+
+Row 2, rand: share per k: 5 78 %, 50 60 %, 500 50 %, 5k 42 %, 50k 54 %, 500k 56 %. Median over targets of the ratio trained / random-model IG (seed 0) change, per k: 5 3.8, 50 1.1, 500 1.04, 5k 0.816, 50k 1.03, 500k 1.01.
+
+Row 2, S2: share per k: 5 72 %, 50 66 %, 500 48 %, 5k 48 %, 50k 48 %, 500k 54 %. Median over targets of the ratio trained / random-model IG (seed 0) change, per k: 5 1.31, 50 1.29, 500 0.972, 5k 0.991, 50k 0.998, 500k 1.
+
+The change measures the prediction, not its error against the truth: removing important inputs can lower the error by chance.
+
+Zeroing single entries gives inputs the model never saw in training (out of distribution), the standard objection to deletion tests.
+
+Targets with curves: rand: 50 of 50 targets of the set; S2: 50 of 50 targets of the set.
+
+Set: S2. Device: mps (from the curves file). y-axis of row 1: linear scale; row 2 is linear, 0 to 100 %.

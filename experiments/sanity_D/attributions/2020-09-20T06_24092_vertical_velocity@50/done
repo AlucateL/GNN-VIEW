@@ -1,0 +1,21 @@
+{
+  "target_id": "2020-09-20T06_24092_vertical_velocity@50",
+  "component": "vertical_velocity@50",
+  "time": "2020-09-20T06",
+  "sets": [
+    "S1"
+  ],
+  "device": "mps",
+  "ig_steps": 16,
+  "ig_batch_size": 4,
+  "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "data_source": "gcs",
+  "data_zarr": "1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr",
+  "node": 24092,
+  "node_lat": -70.5,
+  "node_lon": -61.5,
+  "seconds_fetch": 3.2007197080238257,
+  "seconds_ig_total": 65.02516245897277
+}

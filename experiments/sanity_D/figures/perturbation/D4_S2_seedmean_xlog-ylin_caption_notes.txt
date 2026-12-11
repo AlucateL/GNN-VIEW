@@ -1,0 +1,31 @@
+Deletion test (Bommer et al. 2024; Wickstrøm et al. 2024): the top-k input entries under a ranking are removed and the trained model is run again. Legend: the ranking the top k are selected from.
+
+Change |f(x) − f(x′)| in the trained model's prediction at the target, in normalized units (σ of the target variable), after setting the top-k input entries under a ranking to the baseline (0 in normalized space, the per-feature training mean). Row 1 line: median over the panel's targets; band: 25th to 75th percentile. Conditions: trained IG (top-k by |T|), random-model IG (top-k by |R_s| for each seed s = 0..4; per target and k, the 5 changes are averaged before the median), random entries (k entries drawn uniformly; the 3 draws are averaged per target before the median). The target's own component at the target node at t−6h is never removed, in any condition; 'all' removes every other entry.
+
+Seed-averaged version: the random-model line is, per target and k, the mean of the 5 seeds' changes; the median and the band are then taken over targets. Row 2 is the mean of the 5 per-seed shares, with their min–max as a band.
+
+At k = all the three conditions remove the same set, computed once per target, so the curves meet there by construction. The meeting is not a result.
+
+At k = 0 nothing is removed, so the change is 0 by definition: the point is drawn, not computed.
+
+The x-axis is logarithmic; k = 0 cannot sit on a log axis and is drawn separately, left of the axis break.
+
+Targets whose change at k = all is < 0.01σ (kept, not excluded): rand: 2 of 50; S2: 0 of 50 (from summary.txt, checked against the curves file).
+
+The two panels have independent y-axes: each is read for the trend of each condition, not compared with the other in absolute size.
+
+Row 2 y-label: Δ is the change in the trained model's prediction; the subscript names the IG ranking (trained-model IG or random-model IG) whose top k entries were removed. The trained model is run in both cases.
+
+Row 2: per k, the share of the panel's targets whose trained-IG change is strictly larger than the random-model IG change of the same target, in percent, computed per seed (s = 0..4); the line is the mean of the 5 per-seed shares and the band their min–max. It is not computed against the seed-mean change. A tie counts as not larger. Dashed line: 50 %, no difference. k = 0 and 'all' are left out: there every condition removes the same set.
+
+Row 2, rand: share per k: 5 78.4 %, 50 54 %, 500 54.8 %, 5k 46.4 %, 50k 54 %, 500k 54.8 % (min–max over seeds: 5 74 %–84 %, 50 48 %–60 %, 500 50 %–58 %, 5k 42 %–52 %, 50k 48 %–58 %, 500k 50 %–58 %). Median over targets of the ratio trained / random-model IG change, per seed, then averaged over the 5 seeds, per k: 5 3.12, 50 1.07, 500 1.11, 5k 0.931, 50k 1.04, 500k 1.01.
+
+Row 2, S2: share per k: 5 60.8 %, 50 62.4 %, 500 41.6 %, 5k 48 %, 50k 57.2 %, 500k 58 % (min–max over seeds: 5 54 %–72 %, 50 52 %–70 %, 500 38 %–48 %, 5k 44 %–52 %, 50k 48 %–66 %, 500k 54 %–60 %). Median over targets of the ratio trained / random-model IG change, per seed, then averaged over the 5 seeds, per k: 5 1.33, 50 1.18, 500 0.946, 5k 0.994, 50k 1, 500k 1.
+
+The change measures the prediction, not its error against the truth: removing important inputs can lower the error by chance.
+
+Zeroing single entries gives inputs the model never saw in training (out of distribution), the standard objection to deletion tests.
+
+Targets with curves: rand: 50 of 50 targets of the set; S2: 50 of 50 targets of the set.
+
+Set: S2. Device: mps (from the curves files). y-axis of row 1: linear scale; row 2 is linear, 0 to 100 %.

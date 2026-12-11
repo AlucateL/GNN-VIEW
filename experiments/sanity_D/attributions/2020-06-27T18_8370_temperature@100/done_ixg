@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-06-27T18_8370_temperature@100",
+  "component": "temperature@100",
+  "node": 8370,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 5.351806249993388,
+  "seconds_load": 0.01977333298418671
+}

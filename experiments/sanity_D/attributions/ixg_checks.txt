@@ -1,0 +1,20 @@
+IxG checks. device=mps, torch 2.5.1, seconds 41.8, overall: PASS
+
+== 2020-08-27T12_21619_temperature@925  (node 21619, temperature@925)
+  forward f(x), CPU float32: eager checkpoint 1.04539359, TorchScript re-export 1.04539359, |diff| = 0  (justifies the eager model in check 1)
+  check 1, finite difference: model = eager checkpoint, CPU, float64; eps = 0.001, rtol = 0.001, rel err = |sum IxG over F - cd| / max(|cd|, 1e-3 |cd whole|)
+    PASS  whole tensor                                     n=4,820,639  sum IxG +3.172861983e-01  cd +3.172867349e-01  rel err 1.691e-06
+    PASS  field #1: specific_humidity@925 (t-6h)           n=   29,040  sum IxG +2.405870155e-01  cd +2.405869533e-01  rel err 2.587e-07
+    PASS  field #2: 2m_temperature (t-6h)                  n=   29,040  sum IxG +1.043676656e-01  cd +1.043671018e-01  rel err 5.403e-06
+    PASS  field #3: temperature@1000 (t-6h)                n=   29,040  sum IxG -1.135219380e-02  cd -1.135213302e-02  rel err 5.354e-06
+  check 2, model link: eager checkpoint CPU float64 vs TorchScript re-export CPU float32: max|diff| 4.176e-07, max|IxG| 4.654e-01, rel 8.973e-07 (tol 0.001)  PASS
+  check 3, device link: TorchScript re-export mps float32 vs CPU float32: max|diff| 3.576e-07, max|IxG| 4.654e-01, rel 7.685e-07 (tol 0.001)  PASS
+== 2020-08-27T12_21619_total_precipitation_6hr  (node 21619, total_precipitation_6hr)
+  forward f(x), CPU float32: eager checkpoint 13.4559574, TorchScript re-export 13.4559574, |diff| = 0  (justifies the eager model in check 1)
+  check 1, finite difference: model = eager checkpoint, CPU, float64; eps = 0.001, rtol = 0.001, rel err = |sum IxG over F - cd| / max(|cd|, 1e-3 |cd whole|)
+    PASS  whole tensor                                     n=4,820,639  sum IxG +3.880122534e+00  cd +3.880176927e+00  rel err 1.402e-05
+    PASS  field #1: geopotential@700 (t-6h)                n=   29,040  sum IxG -7.973509341e-01  cd -7.973516910e-01  rel err 9.492e-07
+    PASS  field #2: geopotential@600 (t-6h)                n=   29,040  sum IxG -1.149421859e+00  cd -1.149422046e+00  rel err 1.630e-07
+    PASS  field #3: temperature@400 (t-6h)                 n=   29,040  sum IxG +3.059386499e-01  cd +3.059381053e-01  rel err 1.780e-06
+  check 2, model link: eager checkpoint CPU float64 vs TorchScript re-export CPU float32: max|diff| 8.574e-06, max|IxG| 2.687e+00, rel 3.190e-06 (tol 0.001)  PASS
+  check 3, device link: TorchScript re-export mps float32 vs CPU float32: max|diff| 4.947e-06, max|IxG| 2.687e+00, rel 1.841e-06 (tol 0.001)  PASS

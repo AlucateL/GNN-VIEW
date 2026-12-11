@@ -1,0 +1,17 @@
+IG with m steps approximates the path integral from the zero baseline to the input by a midpoint Riemann sum: m gradient evaluations at α = (k − ½)/m, k = 1…m. Fig. 3 uses m = 4 (rebuilt 2026-10-10); the D experiments and the consistency check use m = 16. Row 1 shows m = 64.
+
+Completeness gap = |Σ IG_m − Δf| / |Δf| (%), Δf = f(x) − f(baseline) at the target, summed over every state entry, identity entry included (Sundararajan et al. 2017). It is the error of the m-step sum; the exact integral is complete.
+
+Completeness gap per m, temperature@925: m = 1: 9.9 %, m = 2: 0.89 %, m = 4: 0.58 %, m = 8: 0.11 %, m = 16: 0.051 %, m = 32: 0.024 %, m = 64: 0.0062 %, m = 128: 0.0014 %; total_precipitation_6hr: m = 1: 91 %, m = 2: 9.2 %, m = 4: 1.2 %, m = 8: 0.49 %, m = 16: 0.095 %, m = 32: 0.032 %, m = 64: 0.0082 %, m = 128: 0.0020 %.
+
+Row 2: each point compares IG at two consecutive m of the list ((1, 2), (2, 4), (4, 8), (8, 16), (16, 32), (32, 64), (64, 128)) and is drawn at the smaller m: the point at m says how much the attribution at m changes when m is doubled (at the dashed line: m = 4 vs 8). Each tick label gives m and, in brackets, the panel target's completeness gap at that m. Dashed line: m = 4 (labelled GNN-VIEW: the m of Fig. 3).
+
+ρ = Pearson (full) between the two IG tensors, on absolute values, identity entry excluded. τ = Kendall τ between their 166-row rankings (full), identity entry kept. All similarity metrics compare absolute values: a map and its sign-flipped copy count as identical.
+
+Row 1: the target's own component at t−6h, signed, colour scale from the panel's own max |value| with the target node excluded from the scale only. Maps use a local azimuthal-equidistant projection centred on the target; the area drawn is 3,600 km high (its width follows the panel's shape, with equal km on both axes). Rankings: top 10 of 166 rows (component × input step), full-grid shares of the m = 64 tensor; the bold row is the slice shown in the map. Both rankings share one share axis (the rank_scale option does not apply: C1 has one ranking row).
+
+Consistency check (m = 16 tensor against the stored D trained tensor, tolerance 1e-3 of max |IG|, same top-10 rows): temperature@925: passed (max |difference| / max |IG| = 9e-08; top-10 rows identical); total_precipitation_6hr: passed (max |difference| / max |IG| = 4.4e-07; top-10 rows identical).
+
+Row 2: the bold y tick, joined to its point by a thin dotted line, is the target's value at m = 4 (Fig. 3; m = 4 vs 8), as 1 − value; regular ticks too close to it are left out.
+
+Row 2 y-axes are logarithmic and show 1 − ρ and 1 − τ; all ρ panels share one range, all τ panels another. Points with 1 − value ≤ 0 (the two tensors or rankings agree exactly at float precision) cannot be drawn on a log axis and are left out. Left out per panel: temperature@925 ρ: 0; temperature@925 τ: 2; total_precipitation_6hr ρ: 0; total_precipitation_6hr τ: 2.

@@ -1,0 +1,12 @@
+{
+  "target_id": "2020-12-12T18_7483_v_component_of_wind@700",
+  "component": "v_component_of_wind@700",
+  "node": 7483,
+  "method": "ixg",
+  "device": "mps",
+  "git_hash": "174c114b6e2cfcf5641673b72a2728473362fac9",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "seconds": 5.982711541990284,
+  "seconds_load": 0.02078383299522102
+}

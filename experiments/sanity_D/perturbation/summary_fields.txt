@@ -1,0 +1,13 @@
+Run log of the D4_new field-deletion computation (task 25), not the paper summary; the paper summary is figures/perturbation/D4_new_rand-<set>_summary.txt (task 26).
+config: /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/config.yaml
+fields: /Users/aless/Projects/GNN_VIEW/gnn-view/experiments/sanity_D/perturbation/per_target_fields.csv (27876 rows, 138 targets, 202 rows per target)
+seed: 43  field ks: [1, 2, 5, 10, 20, 50, 100, 'all'] (all = 166)  draws: 3  batch: 4
+devices in the fields file: mps
+
+'all' check, field_all vs the 'all' row of per_target_curves.csv, tolerance 0.001 (normalized units, absolute):
+  this run: largest |difference| 1.53e-05 at 2020-11-04T00_24576_vertical_velocity@50 (138 target(s) checked)
+  targets written in earlier runs passed the check when they were written (the run fails otherwise)
+
+this run: device mps, 138 target(s) computed, 0 already present, total 12671.1 s
+mean seconds per computed target: 91.8
+skipped as not done: 0

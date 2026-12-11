@@ -1,0 +1,21 @@
+{
+  "target_id": "2020-05-19T12_27201_specific_humidity@150",
+  "component": "specific_humidity@150",
+  "time": "2020-05-19T12",
+  "sets": [
+    "rand"
+  ],
+  "device": "mps",
+  "ig_steps": 16,
+  "ig_batch_size": 4,
+  "git_hash": "aa29971e1ab16f5b4455553bc9877641cc1a407c",
+  "git_dirty": true,
+  "torch_version": "2.5.1",
+  "data_source": "gcs",
+  "data_zarr": "1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr",
+  "node": 27201,
+  "node_lat": 55.5,
+  "node_lon": -24.0,
+  "seconds_fetch": 2.464419916999759,
+  "seconds_ig_total": 62.35002208300284
+}

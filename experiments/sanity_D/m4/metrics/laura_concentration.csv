@@ -1,0 +1,13 @@
+target_id,tensor,n_50,n_90,n_entries,device
+2020-08-27T12_21619_temperature@925,trained,524,20586,4820640,mps
+2020-08-27T12_21619_temperature@925,random_s0,1,122,4820640,mps
+2020-08-27T12_21619_temperature@925,random_s1,1,88,4820640,mps
+2020-08-27T12_21619_temperature@925,random_s2,1,97,4820640,mps
+2020-08-27T12_21619_temperature@925,random_s3,1,130,4820640,mps
+2020-08-27T12_21619_temperature@925,random_s4,1,86,4820640,mps
+2020-08-27T12_21619_total_precipitation_6hr,trained,1076,17700,4820640,mps
+2020-08-27T12_21619_total_precipitation_6hr,random_s0,36,2846,4820640,mps
+2020-08-27T12_21619_total_precipitation_6hr,random_s1,31,1521,4820640,mps
+2020-08-27T12_21619_total_precipitation_6hr,random_s2,40,2539,4820640,mps
+2020-08-27T12_21619_total_precipitation_6hr,random_s3,34,1607,4820640,mps
+2020-08-27T12_21619_total_precipitation_6hr,random_s4,37,1103,4820640,mps

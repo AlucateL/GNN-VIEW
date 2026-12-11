@@ -1,0 +1,15 @@
+target_id,condition,draw,k,change,device
+2020-08-27T12_21619_temperature@925,field_trained,,1,0.03502702713012695,mps
+2020-08-27T12_21619_temperature@925,field_trained,,2,0.22571706771850586,mps
+2020-08-27T12_21619_temperature@925,field_trained,,5,0.1803838014602661,mps
+2020-08-27T12_21619_temperature@925,field_trained,,10,0.3103790283203125,mps
+2020-08-27T12_21619_temperature@925,field_trained,,20,0.2682318687438965,mps
+2020-08-27T12_21619_temperature@925,field_trained,,50,0.24988007545471191,mps
+2020-08-27T12_21619_temperature@925,field_trained,,100,0.3330840468406677,mps
+2020-08-27T12_21619_total_precipitation_6hr,field_trained,,1,0.5937557220458984,mps
+2020-08-27T12_21619_total_precipitation_6hr,field_trained,,2,1.3832597732543945,mps
+2020-08-27T12_21619_total_precipitation_6hr,field_trained,,5,3.44571590423584,mps
+2020-08-27T12_21619_total_precipitation_6hr,field_trained,,10,9.454226016998291,mps
+2020-08-27T12_21619_total_precipitation_6hr,field_trained,,20,11.923709392547607,mps
+2020-08-27T12_21619_total_precipitation_6hr,field_trained,,50,13.15986254811287,mps
+2020-08-27T12_21619_total_precipitation_6hr,field_trained,,100,13.469397035427392,mps

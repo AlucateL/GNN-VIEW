@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Colours come from src/lib/colors.json, injected as CSS variables by app/layout.tsx.
+   Component styles live next to their components (src/components/gnn/GNNExplorer.css). */
