@@ -54,7 +54,7 @@ Set these in `.env` (see `.env.example`):
 | `CARTO_API_KEY` | empty | Key for CARTO basemap tiles. |
 | `DATA_DIR` | `./backend/data` | Host folder holding graphs, datasets and models. |
 | `DATA_BUNDLE_URL`, `DATA_BUNDLE_SHA256` | published bundle | Where the data comes from. Set the URL empty to skip the download and use your own data. |
-| `ENABLE_UPLOADS` | `true` | Upload your own graph (neural-lam, Anemoi or ocean format) or model. |
+| `ENABLE_UPLOADS` | `true` | Upload your own graph (neural-lam or Anemoi format) or model. |
 | `ENABLE_GCS_FETCH` | `false` | Download further ERA5 months on demand. Experimental, ERA5 only. |
 
 Backend settings (devices, memory limits, cache sizes) are listed in
@@ -71,9 +71,8 @@ models from the one in Explain mode.
 |---|---|
 | [neural-lam](https://github.com/mllam/neural-lam) | The graph folder's `.pt` files. Flat graphs need `grid_lat_lon.pt`, `mesh_lat_lon.pt` and the `g2m`, `m2m`, `m2g` edge indices (feature files optional); hierarchical graphs add `mesh_up_edge_index.pt` and `mesh_down_edge_index.pt`. |
 | [Anemoi](https://anemoi.readthedocs.io/projects/graphs/en/latest/) | A single `graph.pt`, flat or with several hidden layers. Name the grid nodes `data` and the hidden layers `hidden` (or `hidden_l0`, `hidden_l1`, …). See [`anemoi/README.md`](anemoi/README.md) for example recipes. |
-| Ocean (SeaCast) | The graph folder as produced for SeaCast: edge indices and feature tables, no position files. Limited-area graphs in projected metres also need their Lambert Conformal Conic parameters. |
 
-Anemoi and ocean graphs are converted to the neural-lam layout on upload. Other files in the
+Anemoi graphs are converted to the neural-lam layout on upload. Other files in the
 folder (plots, `.DS_Store`) are ignored.
 
 ### Models
