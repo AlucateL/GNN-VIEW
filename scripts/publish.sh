@@ -41,6 +41,13 @@ git worktree add --detach "$WORK/public" "$REMOTE/$BRANCH" >/dev/null
 find "$WORK/public" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 git archive "$SOURCE" | tar -x -C "$WORK/public"
 
+# The development .gitattributes is not published (it names the export-ignored paths).
+# The public tree gets its own, holding only what GitHub needs: notebooks count as
+# documentation, so their embedded figure outputs do not dominate the language bar.
+cat > "$WORK/public/.gitattributes" <<'EOF'
+*.ipynb linguist-documentation
+EOF
+
 cd "$WORK/public"
 git add -A
 # git archive drops submodule pointers; put them back so the public tree still pins them.
